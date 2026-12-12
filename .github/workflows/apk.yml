@@ -1,0 +1,42 @@
+name: APK Aula de canto
+
+on:
+  push:
+    branches: [main]
+    paths: ['canto/**', 'android/**', '.github/workflows/apk.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Copiar o app para dentro do APK
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp -r canto android/app/src/main/assets/www/
+          cp icon-192.png icon-512.png android/app/src/main/assets/www/
+      - name: Gerar APK
+        run: gradle -p android assembleDebug --no-daemon
+      - name: Renomear
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk aula-de-canto.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aula-de-canto
+          path: aula-de-canto.apk
+      - name: Publicar na página de downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete canto --cleanup-tag -y || true
+          gh release create canto aula-de-canto.apk --title "Aula de canto (Android)" --notes "Baixe o arquivo aula-de-canto.apk no celular e instale." --target ${{ github.sha }}

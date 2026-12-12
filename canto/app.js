@@ -102,8 +102,11 @@ function step(t) { if (!loopFn) { raf = 0; return; } loopFn(t); raf = requestAni
 function stopLoop() { loopFn = null; }
 
 /* ---------- professor (voz) ---------- */
+const NATIVE = window.AndroidTTS;
 function speak(t) {
-  if (!S.voice || !('speechSynthesis' in window)) return;
+  if (!S.voice) return;
+  if (NATIVE) { try { NATIVE.speak(t); } catch (e) {} return; }
+  if (!('speechSynthesis' in window)) return;
   try {
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(t); u.lang = 'pt-BR'; u.rate = 1.02;
@@ -112,7 +115,7 @@ function speak(t) {
     speechSynthesis.speak(u);
   } catch (e) {}
 }
-const hush = () => { try { speechSynthesis.cancel(); } catch (e) {} };
+const hush = () => { try { NATIVE ? NATIVE.stop() : speechSynthesis.cancel(); } catch (e) {} };
 
 /* ---------- telas principais ---------- */
 function setTab(t) { document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === t)); }
@@ -306,7 +309,7 @@ function endLesson() {
 const ACT = {};
 
 ACT.card = (a, st, done) => {
-  st.innerHTML = `<div class="art">${ART[a.art] || ART.voz}</div><div class="ttl">${a.title}</div><ul class="bul">${a.body.map(b => `<li>${b}</li>`).join('')}</ul>${'speechSynthesis' in window ? '<button class="spk" id="spk">Ouvir o professor</button>' : ''}`;
+  st.innerHTML = `<div class="art">${ART[a.art] || ART.voz}</div><div class="ttl">${a.title}</div><ul class="bul">${a.body.map(b => `<li>${b}</li>`).join('')}</ul>${('speechSynthesis' in window || NATIVE) ? '<button class="spk" id="spk">Ouvir o professor</button>' : ''}`;
   const txt = a.title + '. ' + a.body.join(' ');
   const sp = $('#spk'); if (sp) sp.onclick = () => { const v = S.voice; S.voice = true; speak(txt); S.voice = v; };
   speak(txt);
@@ -780,6 +783,6 @@ function tuner() {
 }
 
 /* início */
-if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+if (!NATIVE && 'serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 route();
 }
