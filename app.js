@@ -5,21 +5,21 @@
    n = nome · c = código curto · k = palavras que identificam a área
    ========================================================= */
 const AREAS = [
-  { n: 'Vida Pessoal e Relacionamentos', c: 'VP', k: 'mae|pai|irma|irmao|amig|aniversario|namor|famil|ligar|visita|hilda|gata|veterin|casa|faxina|limpar|lavar|mercado|feira|parente|avo|tia|tio|primo' },
-  { n: 'Profissional', c: 'PR', k: 'reuniao|cliente|trabalho|job|briefing|apresentacao|entrega|equipe|chefe|freela|portfolio|curriculo|layout|arte final|aprovacao|empresa|escritorio|supervis|design|grafica|campanha' },
-  { n: 'Saúde', c: 'SA', k: 'medic|dentista|consulta|exame|remedio|academia|treino|corrida|caminhada|dieta|nutri|hospital|vacina|saude|fisio|pressao|ortoped|dermato' },
-  { n: 'Financeiro', c: 'FI', k: 'pagar|conta\\b|contas\\b|boleto|luz\\b|aluguel|fatura|cartao|banco|investi|salario|pix\\b|imposto|divida|orcamento|economizar|dinheiro|poupar|reserva|financ|gasto|renda' },
-  { n: 'Bem-Estar', c: 'BE', k: 'terapia|psico|meditar|meditacao|descansar|dormir|skincare|autocuidado|relaxar|respirar|massagem|sono' },
-  { n: 'Lazer', c: 'LZ', k: 'passeio|passear|viagem|viajar|praia|jogo|game|festa|bar\\b|parque|serie|role\\b|ferias|churrasco' },
-  { n: 'Cultura', c: 'CU', k: 'museu|exposicao|cinema|filme|teatro|livro|ler\\b|show|musica|documentario|leitura|bienal|sarau' },
-  { n: 'Estudos', c: 'ES', k: 'estudar|estudo|curso|aula|prova|faculdade|aprender|ingles|idioma|apostila|certificado|workshop|pos\\b|mba' },
-  { n: 'Espiritualidade', c: 'EP', k: 'igreja|missa|orar|oracao|culto|templo|espiritual|gratidao|terreiro|benzer|rezar|biblia' },
-  { n: 'Hobbies', c: 'HO', k: 'desenhar|desenho|lettering|foto|fotografia|cozinhar|receita|croche|tocar|violao|pintar|pintura|jardinagem|planta|bordado|costura|ilustra' },
-  { n: 'Projetos Pessoais', c: 'PP', k: 'projeto|empreend|negocio|site\\b|loja|marca\\b|app\\b|lancar|lancamento|instagram|perfil' }
+  { n: 'Vida Pessoal e Relacionamentos', c: 'VP', s: 'Pessoal', k: 'mae|pai|irma|irmao|amig|aniversario|namor|famil|ligar|visita|hilda|gata|veterin|casa|faxina|limpar|lavar|mercado|feira|parente|avo|tia|tio|primo' },
+  { n: 'Profissional', c: 'PR', s: 'Trabalho', k: 'reuniao|cliente|trabalho|job|briefing|apresentacao|entrega|equipe|chefe|freela|portfolio|curriculo|layout|arte final|aprovacao|empresa|escritorio|supervis|design|grafica|campanha' },
+  { n: 'Saúde', c: 'SA', s: 'Saúde', k: 'medic|dentista|consulta|exame|remedio|academia|treino|corrida|caminhada|dieta|nutri|hospital|vacina|saude|fisio|pressao|ortoped|dermato' },
+  { n: 'Financeiro', c: 'FI', s: 'Finanças', k: 'pagar|conta\\b|contas\\b|boleto|luz\\b|aluguel|fatura|cartao|banco|investi|salario|pix\\b|imposto|divida|orcamento|economizar|dinheiro|poupar|reserva|financ|gasto|renda' },
+  { n: 'Bem-Estar', c: 'BE', s: 'Bem-estar', k: 'terapia|psico|meditar|meditacao|descansar|dormir|skincare|autocuidado|relaxar|respirar|massagem|sono' },
+  { n: 'Lazer', c: 'LZ', s: 'Lazer', k: 'passeio|passear|viagem|viajar|praia|jogo|game|festa|bar\\b|parque|serie|role\\b|ferias|churrasco' },
+  { n: 'Cultura', c: 'CU', s: 'Cultura', k: 'museu|exposicao|cinema|filme|teatro|livro|ler\\b|show|musica|documentario|leitura|bienal|sarau' },
+  { n: 'Estudos', c: 'ES', s: 'Estudos', k: 'estudar|estudo|curso|aula|prova|faculdade|aprender|ingles|idioma|apostila|certificado|workshop|pos\\b|mba' },
+  { n: 'Espiritualidade', c: 'EP', s: 'Espiritual', k: 'igreja|missa|orar|oracao|culto|templo|espiritual|gratidao|terreiro|benzer|rezar|biblia' },
+  { n: 'Hobbies', c: 'HO', s: 'Hobbies', k: 'desenhar|desenho|lettering|foto|fotografia|cozinhar|receita|croche|tocar|violao|pintar|pintura|jardinagem|planta|bordado|costura|ilustra' },
+  { n: 'Projetos Pessoais', c: 'PP', s: 'Projetos', k: 'projeto|empreend|negocio|site\\b|loja|marca\\b|app\\b|lancar|lancamento|instagram|perfil' }
 ];
 const AN = AREAS.map(a => a.n);
 const AREA_RE = AREAS.map(a => new RegExp('\\b(' + a.k + ')', 'g'));
-const codeOf = n => (AREAS.find(a => a.n === n) || {}).c || '';
+const codeOf = n => (AREAS.find(a => a.n === n) || {}).s || '';
 const idxOf = n => AN.indexOf(n);
 const chip = n => n ? `<a class="chip" href="#/area/${idxOf(n)}" title="${esc(n)}">${codeOf(n)}</a>` : '';
 
@@ -69,9 +69,18 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const $ = s => document.querySelector(s);
-function toast(msg) {
-  const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg;
-  document.body.appendChild(t); setTimeout(() => t.remove(), 2600);
+function toast(msg, undo) {
+  document.querySelectorAll('.toast').forEach(x => x.remove());
+  const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status');
+  t.innerHTML = `<span>${esc(msg)}</span>${undo ? '<button type="button">desfazer</button>' : ''}`;
+  if (undo) t.querySelector('button').onclick = () => { undo(); t.remove(); };
+  document.body.appendChild(t); setTimeout(() => t.remove(), undo ? 6000 : 2600);
+}
+// executa uma ação destrutiva e oferece "desfazer" por 6 segundos
+function undoable(msg, fn) {
+  const before = JSON.stringify(S);
+  fn(); save();
+  toast(msg, () => { S = migrate(JSON.parse(before)); save(); rerender(); });
 }
 
 /* ====== estado ====== */
@@ -124,7 +133,7 @@ function save() {
 const F = { area: null };
 const passF = x => !F.area || x.area === F.area;
 function filterBar() {
-  return `<div class="filter"><button data-act="filter" data-a="" class="${!F.area ? 'on' : ''}">todas</button>${AREAS.map(a => `<button data-act="filter" data-a="${esc(a.n)}" class="${F.area === a.n ? 'on' : ''}" title="${esc(a.n)}">${a.c}</button>`).join('')}</div>
+  return `<div class="filter"><button data-act="filter" data-a="" class="${!F.area ? 'on' : ''}">todas</button>${AREAS.map(a => `<button data-act="filter" data-a="${esc(a.n)}" class="${F.area === a.n ? 'on' : ''}" title="${esc(a.n)}">${a.s}</button>`).join('')}</div>
   ${F.area ? `<p class="small muted" style="margin:0 0 8px">mostrando só: <b>${esc(F.area)}</b></p>` : ''}`;
 }
 
@@ -291,7 +300,7 @@ const NAV = [
   { r: 'semana', ic: '▦', t: 'semana' },
   { r: 'mes', ic: '▢', t: 'mês' },
   { r: 'ano', ic: '▤', t: 'ano' },
-  { r: 'metas', ic: '◎', t: 'plano do ano' },
+  { r: 'metas', ic: '◎', t: 'plano do ano', b: 'plano' },
   { r: 'areas', ic: '◫', t: 'áreas' },
   { r: 'listas', ic: '☰', t: 'listas' },
   { r: 'terapia', ic: '☆', t: 'terapia' },
@@ -299,15 +308,16 @@ const NAV = [
   { r: 'regras', ic: '?', t: 'regras' },
   { r: 'ajustes', ic: '⚙', t: 'ajustes' }
 ];
-const BOTTOM = ['hoje', 'semana', 'mes', 'chat'];
+const BOTTOM = ['hoje', 'semana', 'mes', 'metas'];
 function navHTML(cur) {
   if (cur === 'meta') cur = 'metas';
   if (cur === 'area') cur = 'areas';
   $('#side').innerHTML = `<div class="brand"><span class="tag">bullet journal</span></div>` +
     NAV.map(n => `<a href="#/${n.r}" class="${cur === n.r ? 'on' : ''}">${n.t}</a>`).join('');
   const inMore = !BOTTOM.includes(cur);
-  $('#bottom').innerHTML = BOTTOM.map(r => { const n = NAV.find(x => x.r === r); return `<a href="#/${r}" class="${cur === r ? 'on' : ''}"><span class="ic">${n.ic}</span>${n.t}</a>`; }).join('') +
+  $('#bottom').innerHTML = BOTTOM.map(r => { const n = NAV.find(x => x.r === r); return `<a href="#/${r}" class="${cur === r ? 'on' : ''}"><span class="ic">${n.ic}</span>${n.b || n.t}</a>`; }).join('') +
     `<button data-act="moreNav" class="${inMore ? 'on' : ''}"><span class="ic">⋯</span>mais</button>`;
+  $('#fab').hidden = cur === 'chat';
 }
 function route() {
   let [r, a] = (location.hash.replace(/^#\/?/, '') || 'hoje').split('/');
@@ -349,7 +359,7 @@ function vDia(d) {
   <p class="big-date">${fmtLong(d)}</p>
   ${filterBar()}
   ${quickForm(d)}
-  <div class="box">${list(entriesOn(d))}</div>
+  <div class="box">${entriesOn(d).length ? list(entriesOn(d)) : '<div class="empty">Nada anotado neste dia.<br>Escreva no campo acima ou toque em ✎ para falar.</div>'}</div>
   ${pend.length ? `<h2 class="sec">pendentes de dias anteriores</h2>
     <p class="muted small">Leve para hoje o que ainda importa. Risque o que não importa mais.</p>
     <div class="box"><ul class="entries">${pend.map(e => `<li class="entry">
@@ -451,7 +461,7 @@ function areaBlockMes(ar, key, y) {
   const anos = metasAno(y, ar).filter(x => !x.done);
   const sug = anos.filter(x => !childrenOf(x.id).some(c => c.mes === key));
   return `<details class="area" ${ms.length || sug.length || F.area ? "open" : ""}>
-    <summary>${chip(ar).replace('class="chip"', 'class="chip lg"')}${esc(ar.toLowerCase())} <span class="muted small" style="margin-left:6px">${ms.length || ''}</span></summary>
+    <summary><b style="font-weight:500">${esc(ar)}</b> <span class="muted small" style="margin-left:6px">${ms.length || ''}</span></summary>
     <div class="in">
       ${ms.map(x => metaRow(x, { noChip: true })).join('')}
       ${sug.map(x => `<button class="sug" data-act="bringMeta" data-id="${x.id}" data-mes="${key}">+ trazer meta do ano: ${esc(x.text)}</button>`).join('')}
@@ -485,7 +495,7 @@ function vMetas(a) {
   <p class="small muted">Escreva a meta no mês. Toque em › para abrir e criar as tarefas.</p>
   ${filterBar()}
   ${(F.area ? [F.area] : AN).map(ar => { const anos = metasAno(y, ar); const n = mesAll.filter(m => m.area === ar).length; return `<details class="area" ${n || anos.length || F.area ? 'open' : ''}>
-    <summary>${chip(ar).replace('class="chip"', 'class="chip lg"')}${esc(ar.toLowerCase())} <span class="muted small" style="margin-left:6px">${n}/12</span></summary>
+    <summary><b style="font-weight:500">${esc(ar)}</b> <span class="muted small" style="margin-left:6px">${n}/12</span></summary>
     <div class="in">
       <p class="small" style="margin:4px 0">objetivo do ano (opcional)</p>
       ${anos.map(m => metaRow(m, { noChip: true })).join('')}
@@ -681,7 +691,7 @@ function vRegras() {
   </ul></div>
   <h2 class="sec">como tudo se liga</h2>
   <div class="box rules">
-    <p><b>1. Área.</b> Tudo tem uma das 11 áreas. O código aparece ao lado (ex.: SA = Saúde).</p>
+    <p><b>1. Área.</b> Tudo tem uma das 11 áreas. O nome curto aparece ao lado (ex.: Saúde, Finanças).</p>
     <p><b>2. Meta do ano.</b> O que você quer no ano, por área.</p>
     <p><b>3. Meta do mês.</b> Um pedaço da meta do ano para este mês.</p>
     <p><b>4. Tarefa.</b> Um passo da meta do mês. Cada tarefa feita enche a barra.</p>
@@ -697,8 +707,8 @@ function vRegras() {
     <p><b>5. Todo mês</b> traga as metas do ano para o mês.</p>
     <p><b>6. Toda semana</b> preencha os hábitos e as compras.</p>
   </div>
-  <h2 class="sec">códigos das áreas</h2>
-  <div class="box"><ul class="legend">${AREAS.map(a => `<li><b style="font-size:14px;width:36px">${a.c}</b><span>${esc(a.n)}</span></li>`).join('')}</ul></div>
+  <h2 class="sec">nomes curtos das áreas</h2>
+  <div class="box"><ul class="legend">${AREAS.map(a => `<li><b style="font-size:14px;width:90px;text-align:left">${a.s}</b><span>${esc(a.n)}</span></li>`).join('')}</ul></div>
   <h2 class="sec">atalhos no registro e no chat</h2>
   <div class="box rules">
     <p>"dentista quinta 15h" vira evento na quinta, área Saúde.</p>
@@ -963,8 +973,7 @@ const ACT = {
     const e = findE(el.dataset.id); if (!e) return;
     const m = e.meta && findM(e.meta);
     sheet(`<h3>${symOf(e)} ${esc(e.text)}</h3>
-      <button class="opt" data-sact="edit" data-id="${e.id}">editar texto</button>
-      <button class="opt" data-sact="time" data-id="${e.id}">mudar hora</button>
+      <button class="opt" data-sact="edit" data-id="${e.id}">editar texto, data e hora</button>
       <button class="opt" data-sact="type" data-id="${e.id}">mudar tipo (tarefa / evento / nota)</button>
       <button class="opt" data-sact="prio" data-id="${e.id}">${e.priority ? 'tirar prioridade' : 'marcar prioridade *'}</button>
       <button class="opt" data-sact="area" data-id="${e.id}">área da vida: ${e.area ? esc(e.area) : 'nenhuma'}</button>
@@ -985,7 +994,7 @@ const ACT = {
   },
   habArea: el => sheet(`<h3>área de: ${esc(S.habitos[el.dataset.h])}</h3>${areaOpts('setHabArea', `data-h="${el.dataset.h}"`)}`),
   checkItem: el => { const it = S.lists[el.dataset.l].find(x => x.id === el.dataset.id); if (it) { it.done = el.checked; save(); el.closest('.check').classList.toggle('done', it.done); } },
-  delItem: el => { const arr = S.lists[el.dataset.l]; const i = arr.findIndex(x => x.id === el.dataset.id); if (i >= 0) { arr.splice(i, 1); save(); rerender(); } },
+  delItem: el => { const arr = S.lists[el.dataset.l]; const i = arr.findIndex(x => x.id === el.dataset.id); if (i >= 0) { undoable('item apagado', () => arr.splice(i, 1)); rerender(); } },
   itemMenu: el => {
     const it = S.lists[el.dataset.l].find(x => x.id === el.dataset.id); if (!it) return;
     const ex = `data-l="${el.dataset.l}" data-id="${it.id}"`;
@@ -1013,7 +1022,7 @@ const ACT = {
   },
   star: el => { const s = S.terapia.find(x => x.id === el.dataset.id); s.notas = s.notas || {}; const v = Number(el.dataset.v); s.notas[el.dataset.area] = s.notas[el.dataset.area] === v ? 0 : v; save(); rerender(); },
   newSession: el => { const s = { id: uid(), tipo: el.dataset.t, data: today() }; S.terapia.push(s); save(); location.hash = `#/terapia/${s.id}`; },
-  delSession: el => { if (!confirm('Apagar esta sessão?')) return; S.terapia = S.terapia.filter(x => x.id !== el.dataset.id); save(); location.hash = '#/terapia'; },
+  delSession: el => { undoable('sessão apagada', () => { S.terapia = S.terapia.filter(x => x.id !== el.dataset.id); }); location.hash = '#/terapia'; },
   licaoTask: el => {
     const s = S.terapia.find(x => x.id === el.dataset.id); const lines = String(s.licao || '').split('\n').map(x => x.replace(/^[-•*\s]+/, '').trim()).filter(Boolean);
     if (!lines.length) { toast('escreva a lição de casa primeiro'); return; }
@@ -1022,7 +1031,7 @@ const ACT = {
   },
   moreNav: () => sheet(NAV.filter(n => !BOTTOM.includes(n.r)).map(n => `<a class="opt" href="#/${n.r}" data-close style="text-decoration:none">${n.ic}  ${n.t}</a>`).join('')),
   mic: el => startMic(el),
-  clearChat: () => { if (confirm('Limpar a conversa? A agenda não muda.')) { S.chat = []; save(); rerender(); } },
+  clearChat: () => { undoable('conversa limpa. A agenda não mudou.', () => { S.chat = []; }); rerender(); },
   export: () => {
     const blob = new Blob([JSON.stringify(S, null, 1)], { type: 'application/json' });
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `bujo-${today()}.json`; a.click();
@@ -1033,8 +1042,14 @@ const ACT = {
 
 /* ações dentro da folha de opções. Retornar 'keep' mantém a folha aberta. */
 const SACT = {
-  edit: e => { const v = prompt('Texto:', e.text); if (v != null && v.trim()) e.text = v.trim(); },
-  time: e => { const v = prompt('Hora (HH:MM). Deixe vazio para tirar:', e.time || ''); if (v != null) { const m = v.match(/^(\d{1,2})[:h]?(\d{2})?$/); e.time = m ? `${pad(m[1])}:${pad(m[2] || 0)}` : null; } },
+  edit: e => {
+    sheet(`<h3>editar</h3><form data-sform="editE" data-id="${e.id}">
+      <label class="lb">texto</label><input class="field" name="t" value="${esc(e.text)}" autocomplete="off">
+      <label class="lb">data</label><input class="field" type="date" name="d" value="${e.date || ''}">
+      <label class="lb">hora</label><input class="field" type="time" name="h" value="${e.time || ''}">
+      <p><button class="btn dark full">salvar</button></p></form>`);
+    setTimeout(() => $('#sheet input[name=t]').focus(), 50); return 'keep';
+  },
   type: e => { const order = ['tarefa', 'evento', 'nota']; e.type = order[(order.indexOf(e.type) + 1) % 3]; },
   prio: e => { e.priority = !e.priority; },
   tomorrow: e => { moveEntry(e.id, ymd(addDays(e.date ? fromYmd(e.date) : todayD(), 1))); },
@@ -1043,10 +1058,13 @@ const SACT = {
   pickMeta: e => { sheet(metaPicker('setMeta', `data-id="${e.id}"`, e.area)); return 'keep'; },
   setMeta: (e, el) => { const m = findM(el.dataset.meta); e.meta = m ? m.id : null; if (m && !e.area) e.area = m.area; },
   cancel: e => { e.status = e.status === 'cancelada' ? 'aberta' : 'cancelada'; },
-  del: e => { if (confirm('Apagar?')) S.entries = S.entries.filter(x => x.id !== e.id); }
+  del: e => { undoable('apagado', () => { S.entries = S.entries.filter(x => x.id !== e.id); }); }
 };
 const SACT_M = {
-  metaEdit: m => { const v = prompt('Meta:', m.text); if (v != null && v.trim()) m.text = v.trim(); },
+  metaEdit: m => {
+    sheet(`<h3>editar meta</h3><form data-sform="editM" data-mid="${m.id}"><input class="field" name="t" value="${esc(m.text)}" autocomplete="off"><p><button class="btn dark full">salvar</button></p></form>`);
+    setTimeout(() => $('#sheet input[name=t]').focus(), 50); return 'keep';
+  },
   metaArea: m => { sheet(`<h3>área da meta</h3>${areaOpts('metaSetArea', `data-mid="${m.id}"`)}`); return 'keep'; },
   metaSetArea: (m, el) => { m.area = el.dataset.area || null; },
   metaParent: m => {
@@ -1060,10 +1078,11 @@ const SACT_M = {
     addMeta({ nivel: 'mes', mes: nk, text: m.text, area: m.area, parent: m.parent }); toast(`levada para ${fmtYm(nk)}`);
   },
   metaDel: m => {
-    if (!confirm('Apagar esta meta? As tarefas continuam, sem ligação.')) return;
-    S.entries.forEach(e => { if (e.meta === m.id) e.meta = null; });
-    S.metas.forEach(x => { if (x.parent === m.id) x.parent = null; });
-    S.metas = S.metas.filter(x => x.id !== m.id);
+    undoable('meta apagada. As tarefas continuam.', () => {
+      S.entries.forEach(e => { if (e.meta === m.id) e.meta = null; });
+      S.metas.forEach(x => { if (x.parent === m.id) x.parent = null; });
+      S.metas = S.metas.filter(x => x.id !== m.id);
+    });
     if (location.hash.includes(m.id)) location.hash = '#/metas';
   }
 };
@@ -1083,6 +1102,18 @@ $('#sheet').addEventListener('click', ev => {
   else if (SACT_I[k]) { const it = S.lists[el.dataset.l].find(x => x.id === el.dataset.id); if (!it) return; r = SACT_I[k](it, el.dataset.l, el); }
   else if (k === 'setHabArea') { S.habitoArea[S.habitos[el.dataset.h]] = el.dataset.area || null; }
   save(); if (r !== 'keep') { closeSheet(); rerender(); }
+});
+$('#sheet').addEventListener('submit', ev => {
+  const f = ev.target.closest('[data-sform]'); if (!f) return; ev.preventDefault();
+  if (f.dataset.sform === 'editE') {
+    const e = findE(f.dataset.id); if (!e) return;
+    if (f.t.value.trim()) e.text = f.t.value.trim();
+    e.time = f.h.value || null;
+    if (f.d.value && f.d.value !== e.date) { e.date = f.d.value; e.week = null; }
+  } else if (f.dataset.sform === 'editM') {
+    const m = findM(f.dataset.mid); if (m && f.t.value.trim()) m.text = f.t.value.trim();
+  }
+  save(); closeSheet(); rerender();
 });
 $('#sheet').addEventListener('change', ev => {
   const id = ev.target.dataset.sactDate; if (!id || !ev.target.value) return;
@@ -1119,10 +1150,15 @@ document.addEventListener('input', ev => {
     S.habitos = el.value.split('\n').map(s => s.trim()).filter(Boolean); clearTimeout(bindT); bindT = setTimeout(save, 400);
   }
 });
+function refocus(sig) {
+  const f = [...document.querySelectorAll('form[data-form]')].find(x => JSON.stringify(x.dataset) === sig);
+  const i = f && f.querySelector('input[name=q], input[name=a]'); if (i) i.focus();
+}
 document.addEventListener('submit', ev => {
   const f = ev.target.closest('[data-form]'); if (!f) return;
   ev.preventDefault();
   const kind = f.dataset.form;
+  if (kind !== 'chat') setTimeout(() => refocus(JSON.stringify(f.dataset)), 0);
   if (kind === 'quick') {
     const q = f.q.value.trim(); if (!q) return;
     const p = parseQuick(q, f.dataset.date || null, f.dataset.week || null);
