@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#f5f5f3">
+<title>Aula de canto</title>
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#f5f5f3;--card:#fff;--ink:#111;--muted:#6b6b6b;--soft:#dcdcd8;--ok:#1f8a4c;--okbg:#d9efe1;--off:#c8372d;--r:2px}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--paper);color:var(--ink)}
+body{font:16px/1.5 'Poppins',system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+main{max-width:860px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 40px max(16px,env(safe-area-inset-left))}
+.tag{display:inline-block;background:var(--ink);color:#fff;padding:4px 12px;font-size:18px;line-height:1.4}
+h1{font-size:34px;line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:14px 0 6px}
+h2{font-size:18px;font-weight:500;margin:24px 0 8px}
+p{margin:0 0 8px}
+.muted{color:var(--muted)}
+.btn{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);padding:10px 16px;min-height:44px;font-size:16px}
+.btn.main{background:var(--ink);color:#fff}
+.btn:active{transform:translateY(1px)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.voice{background:var(--card);border:1.5px solid var(--ink);padding:14px;display:grid;gap:10px;margin-top:16px}
+.voice b{font-size:22px;font-weight:600;min-width:5.5em;text-align:center}
+.list{display:grid;gap:10px;margin-top:8px}
+.ex{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;text-align:left;background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r);padding:14px 16px}
+.ex strong{font-size:18px;font-weight:500}
+.ex span{grid-column:1;color:var(--muted);font-size:15px}
+.ex em{grid-row:1/3;grid-column:2;font-style:normal;font-size:15px;white-space:nowrap}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.how{background:var(--card);border-left:4px solid var(--ink);padding:10px 14px;margin:12px 0}
+.how ol{margin:0;padding-left:20px}
+.how li{margin:2px 0}
+.status{display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:end;margin:14px 0 8px}
+.say{font-size:26px;font-weight:600;line-height:1.15}
+.say.ok{color:var(--ok)}.say.off{color:var(--off)}
+.step{color:var(--muted);font-size:15px}
+.now{text-align:right}
+.now b{display:block;font-size:30px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.now small{color:var(--muted);font-size:14px;white-space:nowrap}
+.fig{position:relative;height:min(52vh,420px);min-height:280px;background:var(--card);border:1.5px solid var(--ink)}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.meter{position:relative;height:14px;background:var(--soft);margin:10px 0 4px}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--ok);width:0}
+.needle{position:relative;height:30px;margin-top:10px;background:linear-gradient(90deg,#f3d6d3,#fff 35%,var(--okbg) 45%,var(--okbg) 55%,#fff 65%,#f3d6d3)}
+.needle::after{content:'';position:absolute;left:50%;top:0;bottom:0;border-left:1.5px dashed var(--ink)}
+.needle i{position:absolute;top:-4px;bottom:-4px;width:4px;margin-left:-2px;background:var(--ink);left:50%;transition:left .08s}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.ctrl{margin-top:14px}
+.res{width:100%;border-collapse:collapse;background:var(--card)}
+.res td,.res th{padding:8px 10px;border-bottom:1px solid var(--soft);text-align:left}
+.res td:last-child,.res th:last-child{text-align:right;white-space:nowrap}
+.big{font-size:56px;font-weight:600;line-height:1;margin:8px 0}
+.err{background:#fbe9e7;border:1.5px solid var(--off);padding:12px;margin-top:12px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+{
+const NAMES=['Dó','Dó#','Ré','Ré#','Mi','Fá','Fá#','Sol','Sol#','Lá','Lá#','Si'];
+const nm=m=>NAMES[((m%12)+12)%12]+' '+(Math.floor(m/12)-1);
+const m2f=m=>440*2**((m-69)/12);
+const f2m=f=>69+12*Math.log2(f/440);
+const $=s=>document.querySelector(s);
+const app=$('#app');
+
+const EX=[
+ {id:'afinador',kind:'free',name:'Afinador livre',desc:'Cante qualquer nota e veja onde você está.',
+  how:['Cante um "aaa" confortável.','Olhe o nome da nota e o ponteiro.','Tente deixar o ponteiro no centro.']},
+ {id:'longa',kind:'steps',name:'Nota longa',seq:[0,2,4,0,7],desc:'Ouça uma nota, repita e segure firme.',
+  how:['Ouça a nota do piano.','Cante "ááá" no mesmo tom.','Segure até a barra verde encher.']},
+ {id:'escala',kind:'steps',name:'Escala de 5 notas',seq:[0,2,4,5,7,5,4,2,0],desc:'Dó Ré Mi Fá Sol e volta.',
+  how:['Ouça cada nota antes de cantar.','Cante "Dó, Ré, Mi..." ou só "ná".','Suba sem forçar a garganta.']},
+ {id:'arpejo',kind:'steps',name:'Arpejo',seq:[0,4,7,12,7,4,0],desc:'Saltos maiores: Dó Mi Sol Dó.',
+  how:['Os saltos são maiores.','Pense na nota antes de cantar.','Abra a boca na nota mais aguda.']},
+ {id:'tercas',kind:'steps',name:'Saltos de terça',seq:[0,4,2,5,4,7,5,9,7,4,0],desc:'Treino de ouvido: pula uma nota.',
+  how:['Ouça com atenção.','Cante em "lá".','Se errar, ouça de novo.']},
+ {id:'sirene',kind:'siren',name:'Sirene e extensão',secs:15,desc:'Deslize do grave ao agudo. Mede sua extensão.',
+  how:['Faça um "uuu" como sirene.','Vá do mais grave ao mais agudo que der.','Sem forçar. São 15 segundos.']}
+];
+
+let S={base:48,best:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem('canto')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('canto',JSON.stringify(S))}catch(e){}};
+
+/* áudio */
+let ctx=null,an=null,buf=null,micOk=false,wave=null;
+async function initAudio(){
+ if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();}
+ if(ctx.state==='suspended')await ctx.resume();
+ if(micOk)return;
+ const st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+ const src=ctx.createMediaStreamSource(st);
+ an=ctx.createAnalyser();an.fftSize=2048;src.connect(an);
+ buf=new Float32Array(an.fftSize);micOk=true;
+ const re=new Float32Array([0,1,.55,.3,.18,.1,.05]);wave=ctx.createPeriodicWave(re,new Float32Array(re.length));
+}
+function tone(m,dur=1.1){
+ const o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;
+ o.setPeriodicWave(wave);o.frequency.value=m2f(m);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.02);g.gain.exponentialRampToValueAtTime(.12,t+dur*.6);g.gain.linearRampToValueAtTime(0,t+dur);
+ o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+dur+.05);
+}
+/* detecção de nota (YIN) */
+function detect(){
+ an.getFloatTimeDomainData(buf);
+ let rms=0;for(let i=0;i<buf.length;i++)rms+=buf[i]*buf[i];
+ if(Math.sqrt(rms/buf.length)<.012)return null;
+ const sr=ctx.sampleRate,N=1024,tMin=Math.floor(sr/1100),tMax=Math.min(N-1,Math.floor(sr/70));
+ const d=new Float32Array(tMax+1);let sum=0,tau=-1;
+ for(let t=1;t<=tMax;t++){let s=0;for(let i=0;i<N;i++){const x=buf[i]-buf[i+t];s+=x*x}sum+=s;d[t]=s*t/(sum||1)}
+ for(let t=tMin;t<tMax;t++){if(d[t]<.15){while(t+1<tMax&&d[t+1]<d[t])t++;tau=t;break}}
+ if(tau<0)return null;
+ const a=d[tau-1],b=d[tau],c=d[tau+1]||b,den=a-2*b+c;
+ const tt=den?tau+(a-c)/(2*den):tau;
+ return f2m(sr/tt);
+}
+
+/* telas */
+let run=null;
+function home(){
+ stop();
+ app.innerHTML=`<span class="tag">Canto</span>
+ <h1>Aula de canto</h1>
+ <p class="muted">O app toca a nota, ouve você e diz se está afinado.</p>
+ <div class="voice"><div class="top"><span>Sua nota base</span><span class="muted">tom dos exercícios</span></div>
+  <div class="row"><button class="btn" id="dn" aria-label="mais grave">− grave</button><b id="bn">${nm(S.base)}</b><button class="btn" id="up" aria-label="mais agudo">agudo +</button></div>
+  <div class="row"><button class="btn" data-b="48">Voz grave</button><button class="btn" data-b="55">Voz média</button><button class="btn" data-b="60">Voz aguda</button><button class="btn" id="ouv">Ouvir</button></div>
+ </div>
+ <h2>Exercícios</h2>
+ <div class="list">${EX.map(e=>`<button class="ex" data-id="${e.id}"><strong>${e.name}</strong><span>${e.desc}</span><em>${S.best[e.id]!=null?'melhor: '+S.best[e.id]+(e.kind==='siren'?'':'%'):'→'}</em></button>`).join('')}</div>
+ <h2>Dicas</h2>
+ <div class="how"><ol><li>Use em lugar silencioso.</li><li>Fique a um palmo do microfone.</li><li>Comece pela Sirene para achar seu tom.</li></ol></div>`;
+ const setB=v=>{S.base=Math.max(36,Math.min(72,v));save();$('#bn').textContent=nm(S.base)};
+ $('#dn').onclick=()=>setB(S.base-1);$('#up').onclick=()=>setB(S.base+1);
+ app.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>setB(+b.dataset.b));
+ $('#ouv').onclick=async()=>{try{await initAudio();tone(S.base)}catch(e){}};
+ app.querySelectorAll('.ex').forEach(b=>b.onclick=()=>open(EX.find(e=>e.id===b.dataset.id)));
+ scrollTo(0,0);
+}
+
+function open(ex){
+ stop();
+ const steps=ex.kind==='steps';
+ app.innerHTML=`<div class="top"><button class="btn" id="back">← Voltar</button><span class="tag">${ex.name}</span></div>
+ <div class="how"><ol>${ex.how.map(h=>`<li>${h}</li>`).join('')}</ol></div>
+ <div class="status"><div><div class="say" id="say">Toque em Começar</div><div class="step" id="step">${steps?ex.seq.length+' notas':ex.kind==='siren'?ex.secs+' segundos':'Cante à vontade'}</div></div>
+ <div class="now"><b id="nb">—</b><small id="nc">sua nota</small></div></div>
+ <div class="fig"><canvas id="cv"></canvas></div>
+ ${steps?'<div class="meter"><i id="mt"></i></div><div class="scale"><span>segure a nota</span><span>1 segundo</span></div>':''}
+ <div class="needle"><i id="nd"></i></div><div class="scale"><span>mais grave</span><span>na nota</span><span>mais agudo</span></div>
+ <div class="row ctrl"><button class="btn main" id="go">Começar</button>${steps?'<button class="btn" id="rep" hidden>Ouvir de novo</button><button class="btn" id="skip" hidden>Pular nota</button>':''}</div>
+ <div id="msg"></div>`;
+ $('#back').onclick=home;
+ $('#go').onclick=async()=>{
+  try{await initAudio()}catch(e){$('#msg').innerHTML='<div class="err">Não consegui usar o microfone. Libere o microfone para esta página no navegador e tente de novo.</div>';return}
+  start(ex);
+ };
+ scrollTo(0,0);
+}
+
+function start(ex){
+ stop();
+ const cv=$('#cv'),g=cv.getContext('2d');
+ const R={ex,cv,g,trace:[],t0:performance.now(),i:-1,phase:'',phaseT:0,hold:0,errs:[],res:[],center:S.base+(ex.kind==='siren'?6:4),span:ex.kind==='siren'?13:7,lo:99,hi:0,hist:[],raf:0};
+ run=R;
+ $('#go').textContent='Parar';$('#go').onclick=()=>{stop();open(ex)};
+ if(ex.kind==='steps'){
+  $('#rep').hidden=false;$('#skip').hidden=false;
+  $('#rep').onclick=()=>{R.phase='listen';R.phaseT=performance.now();tone(target(R))};
+  $('#skip').onclick=()=>finishStep(R,false);
+  next(R);
+ }
+ const loop=()=>{if(run!==R)return;tick(R);R.raf=requestAnimationFrame(loop)};loop();
+}
+const target=R=>S.base+R.ex.seq[R.i];
+function next(R){
+ R.i++;
+ if(R.i>=R.ex.seq.length)return results(R);
+ R.hold=0;R.errs=[];R.phase='listen';R.phaseT=performance.now();R.center=target(R);
+ $('#step').textContent=`Nota ${R.i+1} de ${R.ex.seq.length}`;
+ say('Ouça: '+nm(target(R)),'');
+ tone(target(R));
+}
+function finishStep(R,hit){
+ const avg=R.errs.length?R.errs.reduce((a,b)=>a+Math.abs(b),0)/R.errs.length:100;
+ R.res.push({m:target(R),hit,score:hit?Math.round(Math.max(50,100-avg)):0});
+ next(R);
+}
+function say(t,c){const e=$('#say');if(e.textContent!==t)e.textContent=t;e.className='say '+c}
+
+function tick(R){
+ const now=performance.now();
+ let m=null;
+ if(!(R.phase==='listen'&&now-R.phaseT<1250))m=detect();
+ R.hist.push(m);if(R.hist.length>3)R.hist.shift();
+ const ok3=R.hist.filter(x=>x!=null);
+ if(m!=null&&ok3.length===3){m=ok3.slice().sort((a,b)=>a-b)[1]}else if(m!=null&&ok3.length<3)m=null;
+ R.trace.push({t:now,m});
+ while(R.trace.length&&now-R.trace[0].t>6000)R.trace.shift();
+ const nb=$('#nb'),nc=$('#nc'),nd=$('#nd');
+ let ref=null;
+ if(m!=null){
+  const r=Math.round(m);nb.textContent=nm(r);
+  ref=R.ex.kind==='steps'?target(R):r;
+  const c=Math.round((m-ref)*100);
+  nc.textContent=R.ex.kind==='steps'?(Math.abs(c)>=100?'longe do alvo':(c>0?'+':'')+c+' cents'):(c>0?'+':'')+c+' cents';
+  nd.style.left=Math.max(2,Math.min(98,50+c/2))+'%';
+ }
+ if(R.ex.kind==='free'){
+  if(m!=null){const c=Math.abs(m-Math.round(m))*100;say(c<15?'Afinado ✓':(m>Math.round(m)?'Um pouco agudo ↓':'Um pouco grave ↑'),c<15?'ok':'');R.center+=(Math.round(m)-R.center)*.05}
+ }else if(R.ex.kind==='siren'){
+  const left=Math.max(0,R.ex.secs-(now-R.t0)/1000);
+  $('#step').textContent=Math.ceil(left)+' segundos';
+  if(m!=null){R.lo=Math.min(R.lo,Math.round(m));R.hi=Math.max(R.hi,Math.round(m))}
+  say(R.hi?`De ${nm(R.lo)} a ${nm(R.hi)}`:'Comece no grave','');
+  if(left<=0)return sirenResult(R);
+ }else{
+  if(R.phase==='listen'&&now-R.phaseT>=1250){R.phase='sing';R.phaseT=now;say('Cante: '+nm(target(R)),'')}
+  if(R.phase==='sing'){
+   const dt=R.trace.length>1?now-R.trace[R.trace.length-2].t:16;
+   if(m!=null){
+    const d=m-target(R);
+    if(Math.abs(d)<1.5)R.errs.push(d*100);
+    if(Math.abs(d)<.35){R.hold+=dt;say('Na nota ✓ segure','ok')}
+    else say(d<0?'Mais agudo ↑':'Mais grave ↓','off');
+   }
+   $('#mt').style.width=Math.min(100,R.hold/10)+'%';
+   if(R.hold>=1000)finishStep(R,true);
+   else if(now-R.phaseT>10000)finishStep(R,false);
+  }
+ }
+ draw(R,now);
+}
+
+function draw(R,now){
+ const cv=R.cv,g=R.g,dpr=devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
+ if(cv.width!==W*dpr||cv.height!==H*dpr){cv.width=W*dpr;cv.height=H*dpr}
+ g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+ const lo=R.center-R.span,hi=R.center+R.span,L=64,nowX=W*.78;
+ const y=m=>H-8-(m-lo)/(hi-lo)*(H-16);
+ const x=t=>nowX-(now-t)/6000*(nowX-L);
+ g.font='14px Poppins,system-ui,sans-serif';g.textBaseline='middle';
+ for(let m=Math.ceil(lo);m<=Math.floor(hi);m++){
+  const nat=[0,2,4,5,7,9,11].includes(((m%12)+12)%12);
+  g.strokeStyle=nat?'#dcdcd8':'#efefec';g.lineWidth=1;g.beginPath();g.moveTo(L,y(m));g.lineTo(W,y(m));g.stroke();
+  if(nat&&(hi-lo<20||m%12===0||m%12===7)){g.fillStyle='#6b6b6b';g.fillText(nm(m),6,y(m))}
+ }
+ if(R.ex.kind==='steps'&&R.i<R.ex.seq.length){
+  const tm=target(R),bh=y(tm-.35)-y(tm+.35);
+  g.fillStyle='#d9efe1';g.fillRect(L,y(tm+.35),W-L,bh);
+  g.fillStyle='#1f8a4c';g.fillRect(nowX,y(tm+.35),W-nowX,bh);
+  g.fillStyle='#111';g.font='600 14px Poppins,system-ui,sans-serif';
+  const lbl=nm(tm),lw=g.measureText(lbl).width;
+  g.fillStyle='#fff';g.fillText(lbl,Math.max(nowX+6,W-lw-8),y(tm));
+  const nx=R.ex.seq[R.i+1];
+  if(nx!=null){g.fillStyle='#6b6b6b';g.font='14px Poppins,system-ui,sans-serif';const t='próxima: '+nm(S.base+nx);g.fillText(t,W-g.measureText(t).width-8,14)}
+ }
+ g.strokeStyle='#111';g.setLineDash([3,4]);g.beginPath();g.moveTo(nowX,0);g.lineTo(nowX,H);g.stroke();g.setLineDash([]);
+ g.lineWidth=4;g.lineCap='round';g.lineJoin='round';
+ let prev=null;
+ for(const p of R.trace){
+  if(p.m==null||p.m<lo-2||p.m>hi+2){prev=null;continue}
+  if(prev){
+   let col='#111';
+   if(R.ex.kind==='steps'&&R.phase==='sing')col=Math.abs(p.m-target(R))<.35?'#1f8a4c':'#c8372d';
+   else if(R.ex.kind==='free')col=Math.abs(p.m-Math.round(p.m))<.15?'#1f8a4c':'#111';
+   g.strokeStyle=col;g.beginPath();g.moveTo(x(prev.t),y(prev.m));g.lineTo(x(p.t),y(p.m));g.stroke();
+  }
+  prev=p;
+ }
+ const last=R.trace[R.trace.length-1];
+ if(last&&last.m!=null){g.fillStyle='#111';g.beginPath();g.arc(nowX,y(Math.max(lo,Math.min(hi,last.m))),7,0,7);g.fill()}
+}
+
+function results(R){
+ stop();
+ const tot=Math.round(R.res.reduce((a,b)=>a+b.score,0)/R.res.length);
+ const id=R.ex.id;if(S.best[id]==null||tot>S.best[id]){S.best[id]=tot;save()}
+ const hits=R.res.filter(r=>r.hit).length;
+ app.innerHTML=`<div class="top"><button class="btn" id="back">← Exercícios</button><span class="tag">${R.ex.name}</span></div>
+ <h2>Resultado</h2><div class="big">${tot}%</div>
+ <p>${hits} de ${R.res.length} notas certas.</p>
+ <p class="muted">${tot>=85?'Ótimo. Tente subir a nota base.':tot>=60?'Bom. Repita mais uma vez.':'Ouça cada nota com calma antes de cantar.'}</p>
+ <div style="overflow-x:auto"><table class="res"><thead><tr><th>Nota</th><th>Resultado</th></tr></thead><tbody>
+ ${R.res.map(r=>`<tr><td>${nm(r.m)}</td><td style="color:${r.hit?'var(--ok)':'var(--off)'}">${r.hit?r.score+'%':'não acertou'}</td></tr>`).join('')}
+ </tbody></table></div>
+ <div class="row ctrl"><button class="btn main" id="again">Repetir</button><button class="btn" id="b2">Outro exercício</button></div>`;
+ $('#back').onclick=home;$('#b2').onclick=home;$('#again').onclick=()=>open(R.ex);
+}
+function sirenResult(R){
+ stop();
+ const got=R.hi>0;
+ if(got){const span=R.hi-R.lo;S.best.sirene=span;save()}
+ const sug=got?Math.max(36,Math.min(72,R.lo+3)):S.base;
+ app.innerHTML=`<div class="top"><button class="btn" id="back">← Exercícios</button><span class="tag">Sirene</span></div>
+ <h2>Sua extensão</h2>
+ ${got?`<div class="big">${nm(R.lo)} a ${nm(R.hi)}</div><p>${R.hi-R.lo} semitons.</p>
+ <p class="muted">Nota base sugerida: <b>${nm(sug)}</b>. Ela deixa os exercícios num tom confortável.</p>`:'<p>Não ouvi sua voz. Cante mais perto do microfone.</p>'}
+ <div class="row ctrl">${got?'<button class="btn main" id="use">Usar '+nm(sug)+' como base</button>':''}<button class="btn" id="again">Repetir</button></div>`;
+ $('#back').onclick=home;$('#again').onclick=()=>open(R.ex);
+ if(got)$('#use').onclick=()=>{S.base=sug;save();home()};
+}
+function stop(){if(run){cancelAnimationFrame(run.raf);run=null}}
+
+home();
+}
+</script>
+</body>
+</html>
