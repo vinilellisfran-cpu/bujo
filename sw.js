@@ -1,4 +1,4 @@
-const V = 'bujo-v1';
+const V = 'bujo-v2';
 const ASSETS = ['./', 'index.html', 'styles.css', 'app.js', 'config.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
