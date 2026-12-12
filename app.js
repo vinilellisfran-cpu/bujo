@@ -220,7 +220,7 @@ const list = (arr, opts) => arr.length ? `<ul class="entries">${arr.map(e => ent
 
 /* ====== interpretador local (funciona sem internet e sem chave) ====== */
 const WD = ['domingo', 'segunda', 'terca', 'quarta', 'quinta', 'sexta', 'sabado'];
-function parseQuick(raw, baseDate) {
+function parseQuick(raw, baseDate, weekMon) {
   let text = raw.normalize('NFC').trim();
   let type = null, priority = false, date = null, time = null;
   const pre = text.match(/^([•.○–\-*!])\s*/);
@@ -247,8 +247,10 @@ function parseQuick(raw, baseDate) {
   else if ((m = n.match(/\bamanha\b/))) { date = addDays(base, 1); cut(m); }
   else if ((m = n.match(/\bhoje\b/))) { date = base; cut(m); }
   else if ((m = n.match(/\b(?:(?:na|no|nesta|neste|proxima|proximo|essa|esta)\s+)?(segunda|terca|quarta|quinta|sexta|sabado|domingo)(?:[- ]feira)?\b/))) {
-    const w = WD.indexOf(m[1]); let diff = (w - base.getDay() + 7) % 7; if (diff === 0) diff = 7;
-    date = addDays(base, diff); cut(m);
+    const w = WD.indexOf(m[1]);
+    if (weekMon) date = addDays(fromYmd(weekMon), (w + 6) % 7);
+    else { let diff = (w - base.getDay() + 7) % 7; if (diff === 0) diff = 7; date = addDays(base, diff); }
+    cut(m);
   } else if ((m = n.match(/\b(?:dia\s+)?(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?\b/))) {
     let y = m[3] ? Number(m[3]) : base.getFullYear(); if (y < 100) y += 2000;
     date = new Date(y, Number(m[2]) - 1, Number(m[1]));
@@ -289,7 +291,7 @@ const NAV = [
   { r: 'semana', ic: '▦', t: 'semana' },
   { r: 'mes', ic: '▢', t: 'mês' },
   { r: 'ano', ic: '▤', t: 'ano' },
-  { r: 'metas', ic: '◎', t: 'metas do ano' },
+  { r: 'metas', ic: '◎', t: 'plano do ano' },
   { r: 'areas', ic: '◫', t: 'áreas' },
   { r: 'listas', ic: '☰', t: 'listas' },
   { r: 'terapia', ic: '☆', t: 'terapia' },
@@ -373,7 +375,7 @@ function vSemana(a) {
   const t = today();
   const days = [...Array(7)].map((_, i) => ymd(addDays(mon, i)));
   const marks = S.marcas[mk] || {};
-  const tasks = S.entries.filter(e => e.week === mk && !e.date && passF(e)).sort(byTime);
+  const tasks = S.entries.filter(e => e.week === mk && !e.date && !e.meta && passF(e)).sort(byTime);
   const habs = S.habitos.map((h, i) => [h, i]).filter(([h]) => !F.area || S.habitoArea[h] === F.area);
   const monthMetas = metasMes(ym(mon)).filter(m => !m.done && passF(m));
   return `
@@ -393,8 +395,9 @@ function vSemana(a) {
         </div>`; }).join('')}</div>
     </div>
     <div>
-      <h2 class="sec">metas do mês em andamento</h2>
-      <div class="box">${monthMetas.length ? monthMetas.map(m => metaRow(m, { noParent: true })).join('') : `<div class="empty">nenhuma. <a href="#/mes/${ym(mon)}">definir no mês</a></div>`}</div>
+      <h2 class="sec">metas do mês nesta semana</h2>
+      <p class="small muted" style="margin-top:0">O passo a passo de cada meta. Cada tarefa feita enche a barra.</p>
+      ${monthMetas.length ? monthMetas.map(m => weekMetaBlock(m, mk, days)).join('') : `<div class="box"><div class="empty">nenhuma meta neste mês. <a href="#/metas/${mon.getFullYear()}">abrir o plano do ano</a></div></div>`}
       <h2 class="sec">tarefas da semana</h2>
       <div class="box">${tasks.length ? `<ul class="entries">${tasks.map(e => entryRow(e)).join('')}</ul>` : ''}
         <form class="mini" data-form="quick" data-week="${mk}"><input name="q" placeholder="nova tarefa sem dia" autocomplete="off"><button aria-label="adicionar">+</button></form></div>
@@ -459,19 +462,51 @@ function areaBlockMes(ar, key, y) {
     </div></details>`;
 }
 
-/* ---------- metas do ano ---------- */
+/* ---------- plano do ano: 12 metas por área, uma por mês ---------- */
+function slotRow(ar, y, i) {
+  const key = `${y}-${pad(i + 1)}`; const cur = key === curYm();
+  const ms = metasMes(key, ar); const m = ms[0];
+  const lbl = `<a href="#/mes/${key}" class="slotm ${cur ? 'cur' : ''}">${MES[i].slice(0, 3)}</a>`;
+  if (!m) return `<div class="slot ${cur ? 'cur' : ''}">${lbl}<input placeholder="meta de ${MES[i]}" data-slot="1" data-area="${esc(ar)}" data-mes="${key}" autocomplete="off"><span></span><span></span></div>`;
+  const p = progress(m);
+  return `<div class="slot ${cur ? 'cur' : ''} ${m.done ? 'done' : ''}">${lbl}
+    <div><input value="${esc(m.text)}" data-bind="metas.#${m.id}.text" aria-label="meta de ${MES[i]}">${bar(p.pct)}</div>
+    <input type="checkbox" ${m.done ? 'checked' : ''} data-act="metaDone" data-id="${m.id}" aria-label="cumprida">
+    <a href="#/meta/${m.id}" class="slotgo" aria-label="abrir">${p.done}/${p.total} ›</a></div>
+    ${ms.length > 1 ? `<div class="small muted" style="padding-left:52px">+${ms.length - 1} outra(s) meta(s) neste mês</div>` : ''}`;
+}
 function vMetas(a) {
   const y = Number(a) || curY();
-  const all = metasAno(y);
-  const tot = all.length, done = all.filter(m => m.done).length;
-  return `<div class="top"><span class="tag">metas do ano</span>
+  const mesAll = S.metas.filter(m => m.nivel === 'mes' && m.ano === y);
+  const done = mesAll.filter(m => m.done).length;
+  return `<div class="top"><span class="tag">plano do ano</span>
     <div class="pager"><button data-go="#/metas/${y - 1}">‹</button><span class="lbl">${y}</span><button data-go="#/metas/${y + 1}">›</button></div></div>
-  <p class="small muted">${done} de ${tot} metas cumpridas. Toque numa meta para ver as metas do mês e as tarefas ligadas.</p>
-  ${AN.map(ar => { const ms = metasAno(y, ar); return `<details class="area" ${ms.length ? 'open' : ''}>
-    <summary>${chip(ar).replace('class="chip"', 'class="chip lg"')}${esc(ar.toLowerCase())} <span class="muted small" style="margin-left:6px">${ms.length || ''}</span></summary>
-    <div class="in">${ms.map(m => metaRow(m, { noChip: true })).join('')}
-      <form class="addmeta" data-form="meta" data-nivel="ano" data-ano="${y}" data-area="${esc(ar)}"><div class="row"><input name="q" placeholder="nova meta do ano" autocomplete="off"><button aria-label="adicionar">+</button></div></form>
+  <p class="small muted">12 metas por área. Uma por mês. ${done} de ${mesAll.length} cumpridas.</p>
+  <p class="small muted">Escreva a meta no mês. Toque em › para abrir e criar as tarefas.</p>
+  ${filterBar()}
+  ${(F.area ? [F.area] : AN).map(ar => { const anos = metasAno(y, ar); const n = mesAll.filter(m => m.area === ar).length; return `<details class="area" ${n || anos.length || F.area ? 'open' : ''}>
+    <summary>${chip(ar).replace('class="chip"', 'class="chip lg"')}${esc(ar.toLowerCase())} <span class="muted small" style="margin-left:6px">${n}/12</span></summary>
+    <div class="in">
+      <p class="small" style="margin:4px 0">objetivo do ano (opcional)</p>
+      ${anos.map(m => metaRow(m, { noChip: true })).join('')}
+      ${anos.length ? '' : `<form class="addmeta" data-form="meta" data-nivel="ano" data-ano="${y}" data-area="${esc(ar)}"><div class="row"><input name="q" placeholder="ex.: ter uma reserva de emergência" autocomplete="off"><button aria-label="adicionar">+</button></div></form>`}
+      <p class="small" style="margin:12px 0 4px">metas de cada mês</p>
+      ${[...Array(12)].map((_, i) => slotRow(ar, y, i)).join('')}
     </div></details>`; }).join('')}`;
+}
+
+/* desenrolar na semana: cada meta do mês com as tarefas desta semana */
+function weekMetaBlock(m, mk, days) {
+  const ts = tasksOf(m.id).filter(e => (e.date && days.includes(e.date)) || e.week === mk).sort(byTime);
+  const p = progress(m);
+  return `<div class="box" style="margin-bottom:8px">
+    <div class="mrow" style="display:flex;gap:8px;align-items:flex-start">
+      <a class="mtext" href="#/meta/${m.id}" style="flex:1;text-decoration:none;font-weight:500">${esc(m.text)}${chip(m.area)}</a>
+      <span class="mcount small muted">${p.done}/${p.total}</span></div>
+    ${bar(p.pct)}
+    ${ts.length ? `<ul class="entries" style="margin-top:6px">${ts.map(e => entryRow(e, { showDate: true, noMeta: true })).join('')}</ul>` : '<div class="empty">nenhum passo nesta semana</div>'}
+    <form class="mini" data-form="quick" data-week="${mk}" data-meta="${m.id}"><input name="q" placeholder="passo desta semana (ex.: quarta guardar 50)" autocomplete="off"><button aria-label="adicionar">+</button></form>
+  </div>`;
 }
 
 /* ---------- uma meta ---------- */
@@ -1063,6 +1098,12 @@ document.addEventListener('click', ev => {
 document.addEventListener('change', ev => {
   const el = ev.target;
   if (el.type === 'checkbox' && el.dataset.act) ACT[el.dataset.act](el, ev);
+  if (el.dataset.slot && el.value.trim()) {
+    const y = Number(el.dataset.mes.slice(0, 4));
+    const par = metasAno(y, el.dataset.area).find(m => !m.done);
+    addMeta({ nivel: 'mes', mes: el.dataset.mes, text: el.value, area: el.dataset.area, parent: par ? par.id : null });
+    rerender();
+  }
   if (el.dataset.actFile === 'import' && el.files[0]) {
     el.files[0].text().then(t => { try { const d = JSON.parse(t); if (!d.entries) throw 0; if (confirm('Substituir tudo pelos dados da cópia?')) { S = migrate(d); save(); toast('cópia restaurada'); rerender(); } } catch (e) { toast('arquivo inválido'); } });
   }
@@ -1084,7 +1125,7 @@ document.addEventListener('submit', ev => {
   const kind = f.dataset.form;
   if (kind === 'quick') {
     const q = f.q.value.trim(); if (!q) return;
-    const p = parseQuick(q, f.dataset.date || null);
+    const p = parseQuick(q, f.dataset.date || null, f.dataset.week || null);
     if (p.kind === 'entry') {
       if (f.t && f.t.value) p.type = f.t.value;
       if (f.dataset.week && !p.date) p.week = f.dataset.week;
