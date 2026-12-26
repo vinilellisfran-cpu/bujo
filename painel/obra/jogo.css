@@ -88,3 +88,18 @@ body.ini #top{position:absolute;z-index:6;top:28px;right:clamp(28px,5vw,64px);le
 .pts4 .btn{justify-self:stretch}.seq{min-height:34px}
 .palco.gr,#fx .palco.gr{width:min(400px,100%);max-width:100%}
 @media(max-width:699px){.gd1{width:78px;height:78px}#boneco .rel3{right:9%}}
+/* Efeitos desenhados: máscara branca pintada com a cor da cena */
+.ef{position:absolute;pointer-events:none;background:var(--rc,var(--a,#ffc21c));-webkit-mask:var(--m,linear-gradient(transparent,transparent)) 50%/contain no-repeat;mask:var(--m,linear-gradient(transparent,transparent)) 50%/contain no-repeat;aspect-ratio:1}
+.ef.e0{--m:var(--ef0)}.ef.e1{--m:var(--ef1)}.ef.e2{--m:var(--ef2)}.ef.e3{--m:var(--ef3)}.ef.e4{--m:var(--ef4)}.ef.e5{--m:var(--ef5)}
+.palco>.ef{width:128%;left:-14%;top:50%;translate:0 -50%}.palco>.e0{animation:gira 40s linear infinite;opacity:.8}.palco>.e2{animation:gira 9s linear infinite reverse;opacity:.75}.abre>.e2{animation-duration:.7s;opacity:1}
+.palco>.e1,.palco>.e3{opacity:0}.palco>.e1{top:42%}.palco>.e3{top:34%;background:#fff}
+.nasce>.e1{animation:efx 1s .8s ease-out both}.nasce>.e3{animation:efr .9s .4s ease-out both}.palco.it>.e1{animation:efx .8s ease-out both}.cri.abre>.e3{animation:efr .7s ease-out both}
+@keyframes efx{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(1.25)}}@keyframes efr{0%{opacity:0}12%{opacity:1}45%{opacity:.45}60%{opacity:.8}100%{opacity:0}}
+#fx .e5{position:fixed;width:260px;margin:-130px 0 0 -130px;animation:efx 1.2s ease-out both}
+#boneco .ef{left:50%;width:min(420px,112%);translate:-50% 0}#boneco .e0{bottom:calc(3% - min(210px,56%));bottom:auto;top:100%;margin-top:calc(min(420px,96vw)*-.56);opacity:.75;animation:chaoR 30s linear infinite}@keyframes chaoR{from{transform:perspective(700px) rotateX(74deg) rotate(0)}to{transform:perspective(700px) rotateX(74deg) rotate(360deg)}}
+#boneco .e1{bottom:0;opacity:0}.fest #boneco .e1{animation:efx 1.1s ease-out both}
+#vai1 .ef{--a:inherit}#vai1 .e1{width:150px;left:-83px;bottom:-14px;opacity:0;background:#ffc21c}.fest #vai1 .e1{animation:efx 1s ease-out both}
+#vai1 .e4{width:120px;left:-128px;bottom:-38px;rotate:38deg;opacity:0;background:#ff8a2a;transition:opacity .4s}#vai1.anda .e4,#vai1.brasa .e4{opacity:.9;animation:bra 1.1s ease-in-out infinite alternate}@keyframes bra{to{transform:scale(1.08) translateX(4px)}}
+@media(prefers-reduced-motion:reduce){.ef{animation:none!important}}
+.palco>:not(.ef){position:relative;z-index:1}.palco>.e3{z-index:2}#fx>:is(h2,p,button,.palco,.dois,.tres,.olho){position:relative;z-index:1}#fx .e5{z-index:0}
+#vai1 .e4{left:-112px}@media(min-width:700px){#vai1 .e4{width:170px;left:-164px;bottom:-54px}#vai1 .e1{width:210px;left:-118px}}
