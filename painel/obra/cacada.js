@@ -19,7 +19,7 @@ const relP=o=>{const m=acha(o.meta);if(!m)return'';const l=passosDe(m.id),f=l.fi
 function golpe(cr){document.body.classList.remove('gol','cri');void document.body.offsetWidth;document.body.classList.add('gol',...(cr?['cri']:[]));setTimeout(()=>document.body.classList.remove('gol','cri'),650);if(cr){balao('Golpe crítico +10');som([[1568,.05,.1],[2093,.13,.1],[2637,.2,.35]],.05);vibra([30,20,60])}else som([[180,0,.09],[90,.05,.16]],.07,'sawtooth')}
 // O que ele escreve vira missão ou conquista em partes. Sem resposta, vale a divisão simples
 let IA=null,iaO='';(async()=>{try{const s=await claude.use('sample');if(typeof s?.json==='function')IA=s}catch{}})();
-const PG=['Abrir e olhar por 2 minutos','Fazer 10 minutos','Fazer mais 10 minutos','Fechar'],lp=l=>(Array.isArray(l)?l:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,90)).slice(0,7);
+const PG=['Abrir e olhar por 2 minutos','Fazer por 10 minutos','Fazer por mais 10 minutos','Olhar 1 vez e terminar'],lp=l=>(Array.isArray(l)?l:[]).filter(x=>typeof x==='string'&&x.trim()).map(x=>x.trim().slice(0,90)).slice(0,7);
 const novoV=o=>o&&!o.ok&&(o.t==='tarefa'&&!o.mi&&!o.meta||o.t==='lista'&&o.l!=='Compras'||o.t==='meta'&&!passosDe(o.id).length),diviV=o=>o&&!o.ok&&!partes(o).length&&(o.t==='tarefa'&&!dura2(o)||o.t==='lista'&&o.l!=='Compras'||o.t==='meta'&&!passosDe(o.id).length),dura2=o=>dura(o.x)>1;
 async function planeja(o,so,frase){if(iaO||!o)return;const cru=()=>{if(so){muda(o.id,{mi:PG,mk:0})}};if(!IA)return cru();iaO=o.id;toast('Forjando a missão');let r;try{r=await IA.json(`Você divide desejos e deveres em passos mínimos para um jogo. Responda só com JSON, em português do Brasil.
 Hoje: ${hoje()}. Áreas: ${AR.map(a=>a.n).join(', ')}.
@@ -29,6 +29,8 @@ Regras:
 - missao: cabe em até 7 dias. 3 a 6 partes.
 ${so?'':'- conquista: leva semanas ou meses. 3 a 8 etapas em ordem, cada uma com 3 a 5 partes, espalhadas até dezembro de 2027 no máximo.\n'}- Cada parte começa com verbo, tem até 9 palavras, leva de 2 a 15 minutos e tem fim claro.
 - A primeira parte leva 2 minutos. A última é a coisa pronta.
+- Diga o objeto exato em cada parte: o que abrir, escrever, ligar ou pegar, e quantos.
+- Proibido: terminar o que falta, continuar, organizar, revisar melhor, pensar sobre.
 - Use só o que está no texto. Não invente nomes, valores nem datas. Sem elogio, sem travessão.`,{cache:false})}catch(e){iaO='';if(['not_granted','sampling_disabled','not_declared','capability_disabled'].includes(e?.code))IA=null;return cru()}
 iaO='';const q=acha(o.id);if(!q||q.ok||!r||typeof r!=='object')return cru();const ar=AR.some(a=>a.n===r.area)?r.area:q.area||'Bem-estar',h=hoje(),m0=h.slice(0,7);let ets=(Array.isArray(r.etapas)?r.etapas:[]).filter(e=>e&&typeof e.x==='string'&&e.x.trim()).slice(0,8);const pa=lp(r.partes);
 if(so||ets.length<2&&q.t!=='meta'){if(ets.length===1&&!pa.length)pa.push(...lp(ets[0].partes));if(pa.length<2)return cru();if(q.t==='tarefa')muda(q.id,{mi:pa,mk:0,...(q.area?{}:{area:ar})});else{const n=novo({t:'tarefa',x:q.x,area:ar,mi:pa});if(!n)return;grava(q.id,()=>ref(q.id).delete());return setTimeout(cenaI,500,n.id)}return setTimeout(cenaI,500,q.id)}
