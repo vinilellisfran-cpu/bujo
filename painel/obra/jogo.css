@@ -111,7 +111,7 @@ body.ini #top{position:absolute;z-index:6;top:28px;right:clamp(28px,5vw,64px);le
 #jogo .esf>#boneco{z-index:1}#jogo .esf>.ceu{z-index:2}#boneco .bh{translate:calc(-50% + var(--ix,0)*9px) calc(var(--iy,0)*5px)}#boneco .bp{translate:calc(var(--ix,0)*18px) calc(var(--iy,0)*8px)}@media(max-width:699px){#boneco .bh{translate:calc(-46% + var(--ix,0)*9px) calc(var(--iy,0)*5px)}}
 .toq{position:absolute;inset:0;z-index:3;background:none}.toq:focus-visible{outline:3px solid #fff;outline-offset:-6px;border-radius:26px}
 .hmb{position:absolute;z-index:4;left:14px;top:14px;display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 16px 4px 5px;border-radius:99px;background:#0b0b0fd9;color:#fff;font-weight:700;font-size:15px;box-shadow:inset 0 0 0 2px var(--a)}.hmb img{width:36px;height:36px;object-fit:contain}.hmb:not(:has(img)){padding-left:16px}
-#mapa .fd{translate:calc(var(--ix,0)*-8px) 0;scale:1.05}
+
 .orb{position:fixed;left:-7px;top:-7px;z-index:90;width:14px;height:14px;border-radius:50%;background:radial-gradient(#fff 20%,var(--c) 45%,transparent 72%);box-shadow:0 0 14px var(--c);pointer-events:none}
 .btn,.peca,.rels button,.row .ck{transition:transform .16s,filter .16s}.btn:active,.peca:active,.rels button:active{transform:scale(.94);filter:brightness(1.15)}.btn.g{position:relative;overflow:hidden}.btn.g::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#ffffff8c 50%,transparent 60%);translate:-100% 0;animation:brilho 3.6s ease-in-out infinite}@keyframes brilho{45%,100%{translate:100% 0}}
 .rlq.tem img{animation:flut 4s ease-in-out infinite}.rels>:nth-child(2n) .rlq.tem img{animation-delay:-1.4s}.rels>:nth-child(3n) .rlq.tem img{animation-delay:-2.6s}@keyframes flut{50%{transform:translateY(-6px) rotate(2deg)}}
@@ -174,3 +174,7 @@ body.ini #top{position:absolute;z-index:6;top:28px;right:clamp(28px,5vw,64px);le
 /* Missões novas */
 #nvs .btn{width:100%;margin-top:10px}.tg.pr1{background:#ff2d4c;color:#fff}.tg.pr2{background:#ffc21c;color:#0b0b0f}
 .gd2,#boneco .bp{transition:opacity .3s}.esf:has(.perto) :is(.gd2,.bp){opacity:0}
+/* Panorama das terras */
+#mapa .fd{inset:0;height:auto!important;background:#0b0b0f;overflow:hidden}.pan{position:absolute;left:0;top:0;bottom:0;will-change:transform}.terra{position:absolute;top:0;bottom:0;background:var(--ch)}.terra+.terra{-webkit-mask:linear-gradient(90deg,transparent,#0006 14%,#000 38%);mask:linear-gradient(90deg,transparent,#0006 14%,#000 38%)}
+.t0{--ch:#15110f}.t1{--ch:#0c1613}.t2{--ch:#13111c}.t3{--ch:#150f1a}
+.vis,.solo{position:absolute;left:0;right:0;display:block;background-size:100% 100%}.vis{top:0;height:var(--h);-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}.solo{top:calc(var(--h)*.6);bottom:0;background-size:100% 330%;background-position:0 100%;opacity:.42}.terra::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,#0b0b0f8c 78%,#0b0b0f)}
