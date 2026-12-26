@@ -36,7 +36,7 @@ r("linhaH=o=>`<li class=\"row ${feitoH(o)?'done':''}\">${ck(o,feitoH(o),'hab')}"
 r("<a href=\"#${k}\">${ic(k)}${n}</a>`).join('')}</nav>`","<a href=\"#${k}\">${{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]===undefined?`<i class=\"tl\">${ic(k)}</i>`:`<img class=\"tl\" alt=\"\" src=\"${ARTE['tl'+{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]]}\">`}${n}</a>`).join('')}</nav>`")
 r("const z=placar();nv.innerHTML=`Nível ${z.n}<i><b style=\"width:${(z.x-z.de)/(z.ate-z.de)*100}%\"></b></i>`","nv.innerHTML=`Nível ${nivA(nCq())}<i><b style=\"width:${nCq()/totCq()*100}%\"></b></i>`")
 r("fxok:()=>$('#fx').close(),modo:b=>acha('rpg')&&muda('rpg',{modo:b.dataset.v}),","")
-r("const volta=d=>{if(!d)return;","const volta=d=>{if(!d||!d.U||d.h){abreI();return}")
+r("const volta=d=>{if(!d)return;","const volta=d=>{if(!d||!d.U||d.h){if(!jaP()){abreI();return}if(!d||!d.U)return}")
 r("confere();if(document.activeElement","if($('#hum').open)montaH();confere();if(document.activeElement")
 r("erro='Dados indisponíveis. Abra pelo app do Claude.';desenha();","erro='Dados indisponíveis. Abra pelo app do Claude.';fechaH();desenha();")
 r("erro='Sem resposta. Confira a internet.';desenha()","erro='Sem resposta. Confira a internet.';fechaH();desenha()")
@@ -49,7 +49,7 @@ db=await window.dados;
 if(!db){clearTimeout(tm);erro='Dados indisponíveis. Abra pelo app do Claude.';fechaH();desenha();return}
 const liga=()=>db.collection('itens').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length&&!pronto)return;clearTimeout(tm);const nova1=!pronto;erro='';"""+s[j:]
 r("()=>{clearTimeout(tm);pronto=false;erro='A conexão caiu. Feche e abra de novo.';fechaH();desenha()})})();","()=>{if(pronto)toast('A conexão caiu. Religando.');else diz('A conexão caiu. Religando.');setTimeout(liga,3000)});liga()})();")
-r("if($('#hum').open)montaH();confere()","if($('#hum').open)montaH();else if(nova1&&!ultH())abreH();confere()")
+r("if($('#hum').open)montaH();confere()","if($('#hum').open)montaH();else if(nova1&&!ultH())abreH();marcaP();confere()")
 # Sem bullet journal: os compromissos, tarefas e metas vivem no jogo
 r("['diario','Bullet journal'],","")
 i=s.index("diario(){const h=");j=s.index("\nlistas(){return",i);s=s[:i].rstrip('\n')+s[j:]
