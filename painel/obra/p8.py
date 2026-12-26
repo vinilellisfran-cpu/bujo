@@ -7,10 +7,10 @@ def entre(a,b,novo):
     global s
     assert s.count(a)==1,(s.count(a),a);i=s.index(a);j=s.index(b,i);v=s[i:j];s=s[:i]+novo+s[j:];return v
 i=s.index('const Arte=(()=>{');j=s.index('\n})();\n',i)+7;a=s[i:j]
-arte=open('pontos.js').read()+open('motor.js').read()+open('ceu.js').read()+open('arte5.js').read()
+arte=open('pontos.js').read()+open('recorte.js').read()+open('motor.js').read()+open('ceu.js').read()+open('arte5.js').read()
 s=s[:i]+arte+s[j:]
 entre('// RPG: XP',"const PAR=",'')
-entre("const LH=","const simb=",open('jogo.js').read()+'\n'+open('lore.js').read()+open('humor.js').read()+'\n')
+entre("const LH=","const simb=",open('jogo.js').read()+'\n'+open('lore.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
 entre("inicio(){const{p,R,ts}=estado()","diario(){const h=",open('telas.js').read())
 entre("ok:(b,o)=>{ganho=!o.ok","hab:(b,o)",open('acoes.js').read())
 v=entre("terra:b=>",";\nfunction conta" if False else "\n",'')
@@ -36,7 +36,7 @@ r("linhaH=o=>`<li class=\"row ${feitoH(o)?'done':''}\">${ck(o,feitoH(o),'hab')}"
 r("<a href=\"#${k}\">${ic(k)}${n}</a>`).join('')}</nav>`","<a href=\"#${k}\">${{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]===undefined?`<i class=\"tl\">${ic(k)}</i>`:`<img class=\"tl\" alt=\"\" src=\"${ARTE['tl'+{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]]}\">`}${n}</a>`).join('')}</nav>`")
 r("const z=placar();nv.innerHTML=`Nível ${z.n}<i><b style=\"width:${(z.x-z.de)/(z.ate-z.de)*100}%\"></b></i>`","nv.innerHTML=`Nível ${nivA(nCq())}<i><b style=\"width:${nCq()/totCq()*100}%\"></b></i>`")
 r("fxok:()=>$('#fx').close(),modo:b=>acha('rpg')&&muda('rpg',{modo:b.dataset.v}),","")
-r("const volta=d=>{if(!d)return;","const volta=d=>{if(!d){abreH();return}")
+r("const volta=d=>{if(!d)return;","const volta=d=>{if(!d){abreI();return}")
 r("confere();if(document.activeElement","if($('#hum').open)montaH();confere();if(document.activeElement")
 r("erro='Dados indisponíveis. Abra pelo app do Claude.';desenha();","erro='Dados indisponíveis. Abra pelo app do Claude.';fechaH();desenha();")
 r("erro='Sem resposta. Confira a internet.';desenha()","erro='Sem resposta. Confira a internet.';fechaH();desenha()")
