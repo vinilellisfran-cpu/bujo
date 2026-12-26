@@ -1,0 +1,10 @@
+<div id="cg"><b>Sangue</b><b>Neon</b><i><u></u></i><p></p></div><script>
+// Abertura: baixa a arte em partes, tenta de novo se a rede falhar e só então liga o app
+const ARTE={};
+function carga(){const g=document.querySelector('#cg'),u=g.querySelector('u'),p=g.querySelector('p'),N=8,ok=new Set;let foi=false;
+const aviso=(t,f)=>{p.textContent=t;const b=document.createElement('button');b.className='btn g';b.textContent='Tentar de novo';b.onclick=()=>{p.textContent='';f()};p.append(b)};
+const fim=()=>{if(foi)return;foi=true;try{inicia();g.remove()}catch(e){aviso('Erro ao abrir: '+e.message,()=>location.reload())}};
+const pega=(i,n)=>{if(ok.has(i))return;const e=document.createElement('script');let v=false;const cai=()=>{if(v||ok.has(i))return;v=true;clearTimeout(t);if(n<4)setTimeout(()=>pega(i,n+1),600*n);else if(!p.textContent)aviso('A internet falhou.',()=>{for(let k=0;k<N;k++)pega(k,1)})},t=setTimeout(cai,20000);
+e.src='arte-b'+i+'.js';e.onload=()=>{clearTimeout(t);ok.add(i);u.style.width=ok.size/N*100+'%';if(ok.size===N)fim()};e.onerror=cai;document.head.append(e)};
+for(let i=0;i<N;i++)pega(i,1);const f=document.createElement('link');f.rel='stylesheet';f.href=document.querySelector('meta[name=fonte]').content;document.head.append(f)}
+</script>

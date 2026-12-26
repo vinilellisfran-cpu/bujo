@@ -31,7 +31,7 @@ s,k=R2.subn(r'<i class="dot" style="background:\$\{cor\((a|r|U\.ar|o\.area)\)\}"
 r("${esc(o.x)}</span>${g.n?`<small>","${esc(o.x)}</span>${g.n?`<small>") if s.count("${esc(o.x)}</span>${g.n?`<small>")==1 else None
 #TAGROW
 r('''<span class="xp">+${xpDe(o)}</span></li>`;''','''${sa?tagA(o.area):''}<span class="xp">+${xpDe(o)}</span></li>`;''') if s.count('''<span class="xp">+${xpDe(o)}</span></li>`;''')==1 else print('linhas xp',s.count('''<span class="xp">+${xpDe(o)}</span></li>`;'''))
-r('<script>\n','<canvas class="ceu" id="ar" data-f="1" aria-hidden="true"></canvas><script src="arte.js"></script><script src="arte-h.js"></script>\n<script>\n')
+r('<script>\n','<canvas class="ceu" id="ar" data-f="1" aria-hidden="true"></canvas>'+open('carga.html').read()+'<script>\n')
 r("linhaH=o=>`<li class=\"row ${feitoH(o)?'done':''}\">${ck(o,feitoH(o),'hab')}","linhaH=o=>`<li class=\"row ${feitoH(o)?'done':''}\">${ck(o,feitoH(o),'hab')}${hbI(o)}")
 r("<a href=\"#${k}\">${ic(k)}${n}</a>`).join('')}</nav>`","<a href=\"#${k}\">${{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]===undefined?`<i class=\"tl\">${ic(k)}</i>`:`<img class=\"tl\" alt=\"\" src=\"${ARTE['tl'+{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]]}\">`}${n}</a>`).join('')}</nav>`")
 r("const z=placar();nv.innerHTML=`Nível ${z.n}<i><b style=\"width:${(z.x-z.de)/(z.ate-z.de)*100}%\"></b></i>`","nv.innerHTML=`Nível ${nivA(nCq())}<i><b style=\"width:${nCq()/totCq()*100}%\"></b></i>`")
@@ -42,5 +42,7 @@ r("erro='Dados indisponíveis. Abra pelo app do Claude.';desenha();","erro='Dado
 r("erro='Sem resposta. Confira a internet.';desenha()","erro='Sem resposta. Confira a internet.';fechaH();desenha()")
 r("erro='A conexão caiu. Feche e abra de novo.';desenha()","erro='A conexão caiu. Feche e abra de novo.';fechaH();desenha()")
 s=s.replace('.500','.5')
+i=s.rindex('<script>\n')+9;j=s.rindex('</script>');s=s[:i]+'function inicia(){\n'+s[i:j]+'\n}\ncarga();\n'+s[j:]
+s,k=R2.subn(r'<link rel="stylesheet" href="(https://fonts[^"]+)">',r'<meta name="fonte" content="\1">',s);assert k==1
 open('/home/user/bujo/painel/index.html','w').write(s)
-js=s[s.index('<script>\n')+9:s.rindex('</script>')];open('chk.js','w').write(js)
+js=s[s.rindex('<script>\n')+9:s.rindex('</script>')];open('chk.js','w').write(js)
