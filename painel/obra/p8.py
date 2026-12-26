@@ -50,6 +50,15 @@ if(!db){clearTimeout(tm);erro='Dados indisponíveis. Abra pelo app do Claude.';f
 const liga=()=>db.collection('itens').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length&&!pronto)return;clearTimeout(tm);const nova1=!pronto;erro='';"""+s[j:]
 r("()=>{clearTimeout(tm);pronto=false;erro='A conexão caiu. Feche e abra de novo.';fechaH();desenha()})})();","()=>{if(pronto)toast('A conexão caiu. Religando.');else diz('A conexão caiu. Religando.');setTimeout(liga,3000)});liga()})();")
 r("if($('#hum').open)montaH();confere()","if($('#hum').open)montaH();else if(nova1&&!ultH())abreH();confere()")
+# Sem bullet journal: os compromissos, tarefas e metas vivem no jogo
+r("['diario','Bullet journal'],","")
+i=s.index("diario(){const h=");j=s.index("\nlistas(){return",i);s=s[:i].rstrip('\n')+s[j:]
+r("nota:['Nota','diario',","nota:['Nota','listas',")
+r("listas(){return `<div class=\"hd\"><h2>Listas</h2></div>${tabs('li',U.li,LI.map(x=>[x,x]))}${itens(U.li)}`}","listas(){return `<div class=\"hd\"><h2>Listas</h2>${U.li==='Notas'?mais('nota','Nova nota'):''}</div>${tabs('li',U.li,[...LI,'Notas'].map(x=>[x,x]))}${U.li==='Notas'?`<section class=\"card\">${lista(de('nota').sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.c||0)-(a.c||0)),reg,'Vazio.')}</section>`:itens(U.li)}`}")
+r("nota:()=>({d:U.dd})","nota:()=>({d:hoje()})")
+r("'<p class=\"empty\">Nenhum atalho ainda.</p>'}</div>`}","'<p class=\"empty\">Nenhum atalho ainda.</p>'}</div><label class=\"btn s\" style=\"justify-self:start;cursor:pointer\">Trazer cópia do bullet journal<input type=\"file\" id=\"copia\" accept=\"application/json,.json\" hidden></label>`}")
+r("metas do ano e do mês com passos, bullet journal com registro diário, agenda","metas do ano e do mês com passos, agenda")
+r("// Metas com passos, usadas em Metas, Bullet journal e RPG","// Metas com passos, usadas em Metas e no jogo")
 i=s.rindex('<script>\n')+9;j=s.rindex('</script>');s=s[:i]+'function inicia(){\n'+s[i:j]+'\n}\ncarga();\n'+s[j:]
 s,k=R2.subn(r'<link rel="stylesheet" href="(https://fonts[^"]+)">',r'<meta name="fonte" content="\1">',s);assert k==1
 open('/home/user/bujo/painel/index.html','w').write(s)
