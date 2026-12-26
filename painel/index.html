@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <title>Minha vida em 2027</title>
-<meta name="claude:search" content="Painel de vida em português: uma caixa de entrada que guarda cada frase na seção certa, tarefas por área, metas por ano com barra de progresso, agenda da semana e do mês com feriados, hábitos, dinheiro, livros e séries, lugares e desejos. Visual claro, azul e branco. Também chamado de life planner, central de comando ou dashboard pessoal.">
+<meta name="claude:search" content="Painel de vida em português: uma caixa de entrada que guarda cada frase na seção certa, tarefas por área, metas por ano com barra de progresso, agenda da semana e do mês com feriados, hábitos, dinheiro, livros e séries, lugares e desejos. Fundo claro, blocos de cor chapada e uma esfera em degradê violeta e âmbar. Também chamado de life planner, central de comando ou dashboard pessoal.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
 <style>
 /* Design system Vinícius Lellis: sempre claro */
-:root{color-scheme:light;--bg:#eef3f8;--sf:#fff;--fill:#e6ebf1;--ink:#1b1f2a;--sec:#5f6b7a;--bd:#d5dde6;--pri:#0a72c4;--pri2:#0a4f8a;--soft:#dcefff;--ok:#24843a;--warn:#f5a623;--bad:#d42a48;--pur:#7048e8;--tag:#dfe4ea;--sh:0 2px 10px rgba(27,31,42,.06)}
+:root{color-scheme:light;--bg:#faf7f4;--sf:#fff;--fill:#eee9e4;--ink:#0b0b0f;--sec:#645f6b;--bd:#ded8d2;--pri:#6a1fe0;--pri2:#4c12ad;--soft:#eee6ff;--ok:#1c7c43;--warn:#ffb347;--bad:#d0284f;--tag:#eee9e4;--orb:linear-gradient(45deg,#7b2fff 15%,#ff5a5f 62%,#ffb347);--sh:0 2px 12px rgba(11,11,15,.05)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px "Plus Jakarta Sans",Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/24px Figtree,Inter,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--warn);outline-offset:2px}
@@ -119,6 +119,33 @@ main{padding-bottom:110px}#toast{bottom:76px}
 .strip{display:grid;margin:0 0 12px}.strip .on{background:var(--pri)}
 }
 @media(prefers-reduced-motion:no-preference){.pb i{transition:width .3s}}
+/* Direção de 26/12/2026: esfera em degradê, cores chapadas em dupla, títulos grossos */
+h1,h2,h3,#side b{font-weight:800}
+h1{font-size:clamp(44px,7vw,68px);line-height:.98;letter-spacing:-.03em}
+h2{font-size:30px;line-height:34px;letter-spacing:-.02em}h3{font-size:19px;letter-spacing:-.01em}
+.btn,.tabs .btn,.tg,#side a,.more a{border-radius:99px}.btn{font-weight:700}
+.card,.nums>*,dialog{border-radius:28px}.card{padding:24px}
+.fld,.days button,.mo button,.uf button,.step button,.date{border-radius:14px}
+#side{padding:28px 14px}#side b{font-size:24px;letter-spacing:-.02em}
+#hero{position:relative;overflow:hidden;background:var(--ink);margin:16px clamp(16px,4vw,48px) 0;max-width:1144px;border-radius:28px;padding:32px clamp(20px,4vw,40px)}
+#hero>*{position:relative}
+#hero::after{content:"";position:absolute;width:clamp(120px,24vw,250px);aspect-ratio:1;border-radius:50%;right:clamp(-28px,3vw,48px);top:clamp(20px,2vw,28px);background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.4),transparent 34%),radial-gradient(circle at 70% 82%,#4a18d8,transparent 52%),linear-gradient(200deg,#ffb347,#ff5a5f 42%,#7b2fff 82%)}
+#hero>*{z-index:1}#oi{white-space:pre-line}
+#in{border-radius:99px;margin-top:28px;padding:6px}#in input{border-radius:99px;padding:0 16px}
+.nums.cor>*{position:relative;overflow:hidden;min-height:148px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:none;isolation:isolate}
+.nums.cor .cap{color:inherit;font-weight:600;font-size:14px}
+.nums.cor strong{font-weight:800;font-size:clamp(26px,3.4vw,40px)}
+.nums.cor>*::before{content:"";position:absolute;z-index:-1;width:150px;height:150px;border-radius:50%;right:-52px;top:-70px;background:repeating-radial-gradient(circle,var(--f) 0 12px,transparent 12.5px 24px)}
+.nums.cor>:nth-child(1){background:#ffe600;--f:#ff6f9f}.nums.cor>:nth-child(2){background:#ff6f9f;--f:#ffe600}
+.nums.cor>:nth-child(3){background:#00dc5a;--f:#2d46b9}.nums.cor>:nth-child(4){background:#2d46b9;color:#fff;--f:#00dc5a}
+.pb i{background:var(--pri)}#toast{border-radius:99px;padding-left:20px}#toast button{color:var(--warn)}
+#mais1{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--orb);color:var(--ink);align-self:center;justify-self:center}
+@media(max-width:860px){
+#bar{inset:auto 12px calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);border-radius:99px;grid-template-columns:repeat(6,1fr);padding:4px 10px;box-shadow:0 14px 36px rgba(11,11,15,.24)}
+#bar a{color:#b9b4c2;font-size:13px}#bar a.on{color:#fff}
+#hero::after{top:62px;right:-34px}.nums.cor>*{padding:16px}.nums.cor strong{font-size:clamp(20px,6vw,32px)}
+main{padding-bottom:124px}#toast{bottom:92px;border-radius:24px}
+}
 </style></head><body>
 <div id="app"><nav id="side" aria-label="Seções"></nav><div>
 <header id="hero"><p class="dt" id="dt"></p><h1 id="oi"></h1>
@@ -240,7 +267,7 @@ const passo=(m,n)=>{const d=new Date(+m.slice(0,4),+m.slice(5)-1+n,1);return iso
 
 const V={
 inicio(){const t=de('tarefa').filter(o=>!o.ok),hj=t.filter(o=>o.d&&o.d<=hoje()).sort(ordT),h=de('habito').filter(o=>!o.pausa),hf=h.filter(o=>o.m?.[hoje()]).length,a=hoje().slice(0,4)<'2027'?2027:+hoje().slice(0,4),mt=de('meta').filter(o=>+o.ano===a),l=doMes(hoje().slice(0,7)),ev=eventos(hoje(),iso(plus(new Date(),60))).slice(0,6);
-return `<div class="nums"><a href="#tarefas"><strong>${t.length}</strong><span class="cap">tarefas abertas</span></a><a href="#habitos"><strong>${hf}/${h.length}</strong><span class="cap">hábitos feitos hoje</span></a><a href="#metas"><strong>${mt.filter(o=>o.ok).length}/${mt.length}</strong><span class="cap">metas de ${a} alcançadas</span></a><a href="#dinheiro"><strong>${brl(soma(l,'Entrada')-soma(l,'Saída'))}</strong><span class="cap">saldo do mês</span></a></div>
+return `<div class="nums cor"><a href="#tarefas"><strong>${t.length}</strong><span class="cap">tarefas abertas</span></a><a href="#habitos"><strong>${hf}/${h.length}</strong><span class="cap">hábitos feitos hoje</span></a><a href="#metas"><strong>${mt.filter(o=>o.ok).length}/${mt.length}</strong><span class="cap">metas de ${a} alcançadas</span></a><a href="#dinheiro"><strong>${brl(soma(l,'Entrada')-soma(l,'Saída'))}</strong><span class="cap">saldo do mês</span></a></div>
 <div class="g2"><section class="card"><div class="ch"><h3>Para hoje</h3><button class="ic" data-a="novo" data-t="tarefa" data-o='{"d":"${hoje()}"}' aria-label="Nova tarefa para hoje">${ic('mai')}</button></div>${lista(hj,o=>tarefa(o,1),'Nenhuma tarefa para hoje.')}</section>
 <section class="card"><div class="ch"><h3>Próximos compromissos</h3><button class="ic" data-a="novo" data-t="evento" aria-label="Novo evento">${ic('mai')}</button></div>${lista(ev,evento,'Nada marcado nos próximos 60 dias.')}</section>
 <section class="card"><div class="ch"><h3>Hábitos de hoje</h3></div>${lista(h,o=>`<li class="row">${ck(o,o.m?.[hoje()],'hab')}<span class="tx">${esc(o.x)}</span></li>`,'Nenhum hábito ativo.')}</section>
@@ -274,10 +301,10 @@ function cult(o){return `<li class="row"><button class="tx" data-a="ed" data-id=
 
 const rota=()=>V[location.hash.slice(1)]?location.hash.slice(1):'inicio';
 function desenha(){const r=rota(),q=norm($('#q').value.trim()),H=new Date();
-$('#hero').hidden=r!=='inicio'||!!q;$('#dt').textContent=cap(`${SEML[H.getDay()]}, ${H.getDate()} de ${MES[H.getMonth()]} de ${H.getFullYear()}`);$('#oi').textContent=(H.getHours()<5?'Boa noite':H.getHours()<12?'Bom dia':H.getHours()<18?'Boa tarde':'Boa noite')+', Vinícius';
+$('#hero').hidden=r!=='inicio'||!!q;$('#dt').textContent=cap(`${SEML[H.getDay()]}, ${H.getDate()} de ${MES[H.getMonth()]} de ${H.getFullYear()}`);$('#oi').textContent=(H.getHours()<5?'Boa noite':H.getHours()<12?'Bom dia':H.getHours()<18?'Boa tarde':'Boa noite')+',\nVinícius';
 const n=pronto?de('tarefa').filter(o=>!o.ok).length:'';
 $('#side').innerHTML='<b>Minha vida</b>'+NAV.map(([k,x])=>`<a href="#${k}" class="${k===r?'on':''}" ${k===r?'aria-current="page"':''}>${ic(k)}${x}${k==='tarefas'&&n?`<span>${n}</span>`:''}</a>`).join('');
-const bk=NAV.slice(0,4).some(x=>x[0]===r)?r:'mais';$('#bar').innerHTML=[...NAV.slice(0,4),['mais','Mais']].map(([k,x])=>`<a href="#${k}" class="${k===bk?'on':''}">${ic(k)}${x}</a>`).join('');
+const bk=NAV.slice(0,4).some(x=>x[0]===r)?r:'mais';const bt=[...NAV.slice(0,4),['mais','Mais']].map(([k,x])=>`<a href="#${k}" class="${k===bk?'on':''}">${ic(k)}${x}</a>`);bt.splice(2,0,`<button id="mais1" data-a="caixa" aria-label="Escrever na caixa de entrada">${ic('mai')}</button>`);$('#bar').innerHTML=bt.join('');
 const m=$('#m');if(!pronto){m.innerHTML=`<p class="empty">${erro||'Carregando seus dados…'}</p>`;return}
 const f=document.activeElement,k=m.contains(f)&&f.dataset.a?`[data-a="${f.dataset.a}"]${['id','v','t'].map(x=>f.dataset[x]?`[data-${x}="${CSS.escape(f.dataset[x])}"]`:'').join('')}`:'';
 m.innerHTML=q?busca(q):V[r]();if(k)m.querySelector(k)?.focus({preventScroll:true})}
@@ -301,6 +328,7 @@ if(E.t==='meta'&&o.alvo>0){const ok=o.n>=o.alvo,a=E.id&&acha(E.id);if(ok&&!a?.ok
 if(E.id)muda(E.id,o);else if(!novo({t:E.t,...o}))return;$('#dlg').close();if(E&&!E.id)toast('Guardado em '+NOMEV[T[E.t][1]]+'.')});
 
 const A={
+caixa:()=>{$('#q').value='';if(rota()!=='inicio')history.replaceState(null,'','#inicio');desenha();scrollTo(0,0);$('#cx').focus()},
 novo:b=>abre(b.dataset.t,{...PAD[b.dataset.t]?.(),...JSON.parse(b.dataset.o||'{}')}),
 ed:(b,o)=>o&&abre(o.t,o,o.id),fecha:()=>$('#dlg').close(),apaga:()=>{apaga(E.id);$('#dlg').close()},
 ok:(b,o)=>muda(o.id,{ok:!o.ok,em:o.ok?'':hoje()}),
