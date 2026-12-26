@@ -1,13 +1,13 @@
 const Arte=(()=>{
-const G={lv:1,md:'m0',look:{},eq:{},ok:[],pet:'',fase:0,reg:0,faixas:[],alvo:[0,0]},reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const G={lv:1,cq:0,md:'m0',look:{},eq:{},ok:[],pet:'',fase:0,reg:0,faixas:[],alvo:[0,0]},reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const INK='#0b0b0f',f=(d,c,x='')=>`<path d="${d}" fill="${c}" ${x}/>`,ci=(x,y,r,c,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${a}/>`;
 const RAR=[['Comum','#b9b4c2'],['Raro','#4aa8ff'],['Épico','#c06bff'],['Lendário','#ffc21c']];
 // n nome, r raridade, h giro de matiz a partir do vermelho, c cor
 const MAT=[['Rubi',0,0,'#ff2d3c'],['Cobalto',0,235,'#2f6bff'],['Violeta',0,280,'#a13bff'],['Ácido',1,100,'#5dff3a'],['Âmbar',1,38,'#ffb020'],['Ciano',2,180,'#20e6ff'],['Magenta',2,315,'#ff35c4'],['Eclipse',3,0,'#ffffff']].map(([n,r,h,c])=>({n,r,h,c}));
 const PEC={rel:['Relíquia',['Espada de néon','Adaga','Machado','Foice','Guitarra','Microfone','Cálice','Grimório','Lanterna','Escudo','Relógio','Chave','Coração mecânico','Máscara','Coroa','Fone']],asa:['Asas',['Asas de morcego','Asas de lâmina','Asas de energia','Asas rasgadas']],aura:['Aura',['Anel','Círculos','Raios','Pulso']]};
-const TRAJ=[[1,'Moletom'],[2,'Jaqueta néon'],[4,'Armadura tech'],[6,'Casaco longo'],[8,'Armadura gótica'],[10,'Lorde vampiro']],PETS=['Gata','Corvo','Lobo','Raposa','Dragão'];
+const TRAJ=[[0,'Primeira noite'],[1,'Viajante'],[4,'Andarilho'],[7,'Caçador'],[10,'Desbravador'],[13,'Guardião'],[17,'Explorador'],[21,'Arcano'],[25,'Mestre'],[29,'Cavaleiro'],[33,'Herdeiro'],[38,'Godlike']],PETS=['Gata','Corvo','Lobo','Raposa','Dragão'];
 const pz=k=>k.split('-'),nomeP=k=>{const[a,b,c]=pz(k);return a==='pet'?PETS[b]:a==='traje'?TRAJ[b][1]:`${PEC[a][1][b]} ${MAT[c].n.toLowerCase()}`},rarP=k=>{const[a,b,c]=pz(k);return a==='pet'?2:a==='traje'?1:MAT[c].r};
-const tinta=c=>{const m=MAT[c]||MAT[0];return c==7?'filter:grayscale(1) brightness(1.5)':m.h?`filter:hue-rotate(${m.h}deg)`:''},trajeN=lv=>TRAJ.reduce((v,t,i)=>lv>=t[0]?i:v,0);
+const tinta=c=>{const m=MAT[c]||MAT[0];return c==7?'filter:grayscale(1) brightness(1.5)':m.h?`filter:hue-rotate(${m.h}deg)`:''},trajeN=c=>TRAJ.reduce((v,t,i)=>c>=t[0]?i:v,0),arteT=(i,m=G.md[1])=>{while(i>0&&!ARTE[`t${i}_${m}`])i--;return `t${i}_${m}`},silh=(i,m=G.md[1])=>`<span class="sil">${ARTE[`t${i}_${m}`]?`<img alt="" src="${ARTE[`t${i}_${m}`]}">`:'<b>?</b>'}</span>`;
 const aurea=k=>{const[,b,c]=pz(k),q=(MAT[c]||MAT[0]).c;return `<svg class="aur3 a${b}" viewBox="0 0 200 200" aria-hidden="true" fill="none" stroke="${q}">${[()=>'<circle cx="100" cy="100" r="88" stroke-width="5"/>',()=>[92,74,56,38].map(z=>`<circle cx="100" cy="100" r="${z}" stroke-width="6"/>`).join(''),()=>Array.from({length:16},(_,i)=>`<path d="M100 ${i%2?22:6}V${i%2?44:40}" transform="rotate(${i*22.5} 100 100)" stroke-width="6" stroke-linecap="round"/>`).join(''),()=>[0,1,2].map(i=>`<circle class="pl" style="animation-delay:-${i*.8}s" cx="100" cy="100" r="90" stroke-width="5"/>`).join('')][b]()}</svg>`};
 // Estrada: uma faixa por missão, um marco por etapa, a conquista no fim
 const H0=92,LF=22,onda=x=>3*Math.sin(x/60),X=i=>104+i*30,Y=(l,x)=>H0+14+l*LF+onda(x);
@@ -20,13 +20,13 @@ const cx1=document.createElement('div');cx1.id='mapa';cx1.innerHTML='<div class=
 const [rol,den,cn,ov,av,pt,hr2]=['.rol','.den','.cn','.ov','#vai1','.pt','.hr2'].map(s=>cx1.querySelector(s)),bon=document.createElement('div');bon.id='boneco';
 let P=null,sc=2,segue=true,raf=0,last=0,k1='',k2='';
 const visto=()=>cx1.isConnected&&cx1.offsetParent!==null&&P!==null;
-const retrato=(q=G,o=0)=>{const e=q.eq||{},ok=k=>e[k]&&e[k]!=='nada'&&PEC[k]&&PEC[k][1][pz(e[k])[1]],tj=Math.min(trajeN(q.lv),e.traje?+pz(e.traje)[1]:9);return `<div class="fig" role="img" aria-label="Nível ${q.lv}">${ok('aura')?aurea(e.aura):''}${ok('asa')?`<div class="asa3" style="${tinta(pz(e.asa)[2])}">${Vivo.el('a'+pz(e.asa)[1],2)}</div>`:''}${Vivo.el(`t${tj}_${q.md[1]}`,0,q.md,o,'hv')}${ok('rel')?`<img class="rel3" alt="" src="${ARTE['i'+pz(e.rel)[1]]}" style="${tinta(pz(e.rel)[2])}">`:''}</div>`},petS=(k=G.pet,fs=G.fase)=>k?`<div class="figp" role="img" aria-label="${nomeP(k)}">${Vivo.el(`p${pz(k)[1]}_${fs}`,1,'m0',+pz(k)[1])}</div>`:'';
-const icone=k=>{const[a,b,c]=pz(k);return a==='aura'?aurea(k):a==='traje'?`<img alt="" src="${ARTE[`t${b}_${G.md[1]}`]}">`:`<img alt="" src="${ARTE[(a==='asa'?'a':'i')+b]}" style="${tinta(c)}">`};
+const retrato=(q=G,o=0)=>{const e=q.eq||{},ok=k=>e[k]&&e[k]!=='nada'&&PEC[k]&&PEC[k][1][pz(e[k])[1]],tj=Math.min(trajeN(q.cq),e.traje?+pz(e.traje)[1]:99);return `<div class="fig" role="img" aria-label="Nível ${q.lv}">${ok('aura')?aurea(e.aura):''}${ok('asa')?`<div class="asa3" style="${tinta(pz(e.asa)[2])}">${Vivo.el('a'+pz(e.asa)[1],2)}</div>`:''}${Vivo.el(arteT(tj,q.md[1]),0,q.md,o,'hv')}${ok('rel')?`<img class="rel3" alt="" src="${ARTE['i'+pz(e.rel)[1]]}" style="${tinta(pz(e.rel)[2])}">`:''}</div>`},petS=(k=G.pet,fs=G.fase)=>k?`<div class="figp" role="img" aria-label="${nomeP(k)}">${Vivo.el(`p${pz(k)[1]}_${fs}`,1,'m0',+pz(k)[1])}</div>`:'';
+const icone=k=>{const[a,b,c]=pz(k);return a==='aura'?aurea(k):a==='traje'?`<img alt="" src="${ARTE[arteT(+b)]}">`:`<img alt="" src="${ARTE[(a==='asa'?'a':'i')+b]}" style="${tinta(c)}">`};
 const alvo=()=>[X(G.alvo[1])-19,Y(G.alvo[0],X(G.alvo[1]))+5];
 function tam(){sc=innerWidth<700?Math.min(1.6,268/alt()):2.2;den.style.width=larg()*sc+'px';den.style.height=alt()*sc+'px'}
 function poe(){av.style.transform=`translate(${P[0]*sc}px,${P[1]*sc}px)`}
 function centra(s){const v=P[0]*sc-rol.clientWidth*.36;rol.scrollLeft=s&&!reduce?rol.scrollLeft+(v-rol.scrollLeft)*.1:v}
-function pinta(){const a=JSON.stringify([G.lv,G.md,G.look,G.ok,G.eq,G.pet,G.fase]);if(a!==k1){k1=a;bon.innerHTML=`<div class="bh">${retrato()}</div>${G.pet?`<div class="bp">${petS()}</div>`:''}`;hr2.innerHTML=retrato(G,.4);pt.innerHTML=petS()}
+function pinta(){const a=JSON.stringify([G.lv,G.cq,G.md,G.look,G.ok,G.eq,G.pet,G.fase]);if(a!==k1){k1=a;bon.innerHTML=`<div class="bh">${retrato()}</div>${G.pet?`<div class="bp">${petS()}</div>`:''}`;hr2.innerHTML=retrato(G,.4);pt.innerHTML=petS()}
 const b=JSON.stringify([G.faixas,G.reg]);if(b!==k2){k2=b;cn.innerHTML=cena0()}
 ov.innerHTML=G.faixas.map((z,l)=>`<span class="fim ${z.ok?'ok':''}" style="border-color:${z.v};left:${(X(z.n)+32)/larg()*100}%;top:${(Y(l,X(z.n)+14)-8)/alt()*100}%">${esc(z.x)}</span>`+z.p.map((q,i)=>q.ok||i!==z.f?'':`<button class="no" data-a="foca" data-id="${q.id}" style="left:${X(i)/larg()*100}%;top:${Y(l,X(i))/alt()*100}%" aria-label="${esc(q.x)}"></button>`).join('')).join('')}
 function anda(now){raf=0;if(!visto()||document.hidden)return;const dt=Math.min(.1,(now-last)/1000),t=alvo(),dx=t[0]-P[0],dy=t[1]-P[1],d=Math.hypot(dx,dy);last=now;if(d<.6||reduce){P=t;poe();if(segue)centra();av.classList.remove('anda');return}
@@ -38,6 +38,6 @@ function solta(x,y,q=26,r=110,cs=COR){if(reduce)return;const h=document.createDo
 let tf;function feliz(){Vivo.feliz();document.documentElement.classList.remove('fest');void bon.offsetWidth;document.documentElement.classList.add('fest');clearTimeout(tf);tf=setTimeout(()=>document.documentElement.classList.remove('fest'),1500)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)mexe()});addEventListener('resize',()=>{if(visto()){tam();poe();centra()}});
 for(const e of['pointerdown','wheel','touchstart'])rol.addEventListener(e,()=>segue=false,{passive:true});
-return{G,X,retrato,petS,icone,taca,solta,feliz,MAT,RAR,PEC,PETS,TRAJ,trajeN,nomeP,rarP,segue(){segue=true;if(visto())mexe()},
+return{G,X,retrato,petS,icone,taca,solta,feliz,MAT,RAR,PEC,PETS,TRAJ,trajeN,arteT,silh,nomeP,rarP,segue(){segue=true;if(visto())mexe()},
 monta(a,b){pinta();if(a)a.replaceWith(cx1);if(b)b.replaceWith(bon);tam();if(!P)P=[alvo()[0]-46,alvo()[1]];poe();if(segue)centra(1);mexe()}}
 })();
