@@ -36,12 +36,20 @@ r("linhaH=o=>`<li class=\"row ${feitoH(o)?'done':''}\">${ck(o,feitoH(o),'hab')}"
 r("<a href=\"#${k}\">${ic(k)}${n}</a>`).join('')}</nav>`","<a href=\"#${k}\">${{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]===undefined?`<i class=\"tl\">${ic(k)}</i>`:`<img class=\"tl\" alt=\"\" src=\"${ARTE['tl'+{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]]}\">`}${n}</a>`).join('')}</nav>`")
 r("const z=placar();nv.innerHTML=`Nível ${z.n}<i><b style=\"width:${(z.x-z.de)/(z.ate-z.de)*100}%\"></b></i>`","nv.innerHTML=`Nível ${nivA(nCq())}<i><b style=\"width:${nCq()/totCq()*100}%\"></b></i>`")
 r("fxok:()=>$('#fx').close(),modo:b=>acha('rpg')&&muda('rpg',{modo:b.dataset.v}),","")
-r("const volta=d=>{if(!d)return;","const volta=d=>{if(!d){abreI();return}")
+r("const volta=d=>{if(!d)return;","const volta=d=>{if(!d||!d.U||d.h){abreI();return}")
 r("confere();if(document.activeElement","if($('#hum').open)montaH();confere();if(document.activeElement")
 r("erro='Dados indisponíveis. Abra pelo app do Claude.';desenha();","erro='Dados indisponíveis. Abra pelo app do Claude.';fechaH();desenha();")
 r("erro='Sem resposta. Confira a internet.';desenha()","erro='Sem resposta. Confira a internet.';fechaH();desenha()")
 r("erro='A conexão caiu. Feche e abra de novo.';desenha()","erro='A conexão caiu. Feche e abra de novo.';fechaH();desenha()")
 s=s.replace('.500','.5')
+r("({cx:$('#cx').value","({h:$('#hum').open,cx:$('#cx').value")
+i=s.index("(async()=>{const tm=setTimeout");j=s.index("I=s.docs.map(d=>({c:0",i)
+s=s[:i]+"""(async()=>{const diz=t=>{const e=$('.humE');if(e)e.textContent=t;erro=t;if(!$('#hum').open)desenha()},tm=setTimeout(()=>{if(!pronto)diz('A internet está lenta. Continuo buscando.')},10000);
+db=await window.dados;
+if(!db){clearTimeout(tm);erro='Dados indisponíveis. Abra pelo app do Claude.';fechaH();desenha();return}
+const liga=()=>db.collection('itens').onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length&&!pronto)return;clearTimeout(tm);const nova1=!pronto;erro='';"""+s[j:]
+r("()=>{clearTimeout(tm);pronto=false;erro='A conexão caiu. Feche e abra de novo.';fechaH();desenha()})})();","()=>{if(pronto)toast('A conexão caiu. Religando.');else diz('A conexão caiu. Religando.');setTimeout(liga,3000)});liga()})();")
+r("if($('#hum').open)montaH();confere()","if($('#hum').open)montaH();else if(nova1&&!ultH())abreH();confere()")
 i=s.rindex('<script>\n')+9;j=s.rindex('</script>');s=s[:i]+'function inicia(){\n'+s[i:j]+'\n}\ncarga();\n'+s[j:]
 s,k=R2.subn(r'<link rel="stylesheet" href="(https://fonts[^"]+)">',r'<meta name="fonte" content="\1">',s);assert k==1
 open('/home/user/bujo/painel/index.html','w').write(s)
