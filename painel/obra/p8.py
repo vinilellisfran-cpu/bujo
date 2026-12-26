@@ -20,7 +20,7 @@ r("const IC={diario:","const IC={rota:'M5 20c0-6 14-4 14-10a4 4 0 00-8 0M5 20a2 
 r("if(!q&&r==='inicio')Arte.monta($('#mapaV'),$('#bonecoV'),placas(terras()))","if(!q&&['inicio','heroi'].includes(r))Arte.monta($('#mapaV'),$('#bonecoV'))")
 r("function desenha(){const r=rota(),q=norm($('#q').value.trim()),H=new Date();","function desenha(){const r=rota(),q=norm($('#q').value.trim()),H=new Date();document.body.classList.toggle('ini',r==='inicio'&&!q);")
 i=s.index('<dialog id="fx"');j=s.index('</dialog>',i)+9;s=s[:i]+'<dialog id="fx" aria-labelledby="fxh"></dialog><dialog id="foco" aria-labelledby="foh"></dialog>'+s[j:]
-r("document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');","$('#fx').addEventListener('cancel',e=>{e.preventDefault();A.fxok()});$('#foco').addEventListener('cancel',e=>{e.preventDefault();fechaF()});document.addEventListener('change',e=>{if(e.target.id==='npet'&&e.target.value.trim())jogo({nm:{[JG().pet]:e.target.value.trim()}})});\ndocument.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const q=b.getBoundingClientRect();onde=[q.x+Math.min(q.width/2,60),q.y+q.height/2]}")
+r("document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');","$('#fx').addEventListener('cancel',e=>{e.preventDefault();A.fxok()});$('#foco').addEventListener('cancel',e=>{e.preventDefault();fechaF()});\ndocument.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const q=b.getBoundingClientRect();onde=[q.x+Math.min(q.width/2,60),q.y+q.height/2]}")
 r("U.ref=U.dia=ult;U.mes=ult.slice(0,7);desenha()}});","U.ref=U.dia=ult;U.mes=ult.slice(0,7);fazPlano();desenha()}});setInterval(()=>{if(ult!==hoje()&&!document.hidden){ult=hoje();fazPlano();desenha()}},6e4);")
 r("</style><script>try{",open('jogo.css').read()+"</style><script>try{")
 r("Arte.segue();desenha();scrollTo(0,0)}","desenha();Arte.segue();scrollTo(0,0)}")
@@ -32,6 +32,10 @@ r("${esc(o.x)}</span>${g.n?`<small>","${esc(o.x)}</span>${g.n?`<small>") if s.co
 #TAGROW
 r('''<span class="xp">+${xpDe(o)}</span></li>`;''','''${sa?tagA(o.area):''}<span class="xp">+${xpDe(o)}</span></li>`;''') if s.count('''<span class="xp">+${xpDe(o)}</span></li>`;''')==1 else print('linhas xp',s.count('''<span class="xp">+${xpDe(o)}</span></li>`;'''))
 r('<script>\n','<script src="arte.js"></script>\n<script>\n')
+r("linhaH=o=>`<li class=\"row ${feitoH(o)?'done':''}\">${ck(o,feitoH(o),'hab')}","linhaH=o=>`<li class=\"row ${feitoH(o)?'done':''}\">${ck(o,feitoH(o),'hab')}${hbI(o)}")
+r("<a href=\"#${k}\">${ic(k)}${n}</a>`).join('')}</nav>`","<a href=\"#${k}\">${{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]===undefined?`<i class=\"tl\">${ic(k)}</i>`:`<img class=\"tl\" alt=\"\" src=\"${ARTE['tl'+{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]]}\">`}${n}</a>`).join('')}</nav>`")
+r("const z=placar();nv.innerHTML=`Nível ${z.n}<i><b style=\"width:${(z.x-z.de)/(z.ate-z.de)*100}%\"></b></i>`","nv.innerHTML=`Nível ${nivA(nCq())}<i><b style=\"width:${nCq()/totCq()*100}%\"></b></i>`")
+r("fxok:()=>$('#fx').close(),modo:b=>acha('rpg')&&muda('rpg',{modo:b.dataset.v}),","")
 s=s.replace('.500','.5')
 open('/home/user/bujo/painel/index.html','w').write(s)
 js=s[s.index('<script>\n')+9:s.rindex('</script>')];open('chk.js','w').write(js)
