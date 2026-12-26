@@ -10,7 +10,7 @@ i=s.index('const Arte=(()=>{');j=s.index('\n})();\n',i)+7;a=s[i:j]
 arte=open('pontos.js').read()+open('recorte.js').read()+open('motor.js').read()+open('ceu.js').read()+open('arte5.js').read()
 s=s[:i]+arte+s[j:]
 entre('// RPG: XP',"const PAR=",'')
-entre("const LH=","const simb=",open('jogo.js').read()+'\n'+open('lore.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
+entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+'\n'+open('lore.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
 entre("inicio(){const{p,R,ts}=estado()","diario(){const h=",open('telas.js').read())
 entre("ok:(b,o)=>{ganho=!o.ok","hab:(b,o)",open('acoes.js').read())
 v=entre("terra:b=>",";\nfunction conta" if False else "\n",'')
@@ -59,6 +59,24 @@ r("nota:()=>({d:U.dd})","nota:()=>({d:hoje()})")
 r("'<p class=\"empty\">Nenhum atalho ainda.</p>'}</div>`}","'<p class=\"empty\">Nenhum atalho ainda.</p>'}</div><label class=\"btn s\" style=\"justify-self:start;cursor:pointer\">Trazer cópia do bullet journal<input type=\"file\" id=\"copia\" accept=\"application/json,.json\" hidden></label>`}")
 r("metas do ano e do mês com passos, bullet journal com registro diário, agenda","metas do ano e do mês com passos, agenda")
 r("// Metas com passos, usadas em Metas, Bullet journal e RPG","// Metas com passos, usadas em Metas e no jogo")
+# Vida: o menu vira as áreas do personagem
+i=s.index("areas(){const m=hoje()");j=s.index("}});",i);s=s[:i]+"areas(){return vidaV()"+s[j:]
+i=s.index("mais(){return `<h2>Mais</h2>");j=s.index("</nav>`}",i)+7;s=s[:i]+"mais(){return vidaV()"+s[j:]
+r("dica();toast(destino(o),","dica();const oi=o.id;setTimeout(()=>IA&&novoV(acha(oi))&&planeja(acha(oi),0,v),500);toast(o.t==='desejo'?'Entrou no cofre':'Entrou na jornada',")
+r("['heroi','Herói'],","['heroi','Herói'],['provas','Diário'],")
+r("areas(){return vidaV()","provas(){return provasV()},areas(){return vidaV()")
+r("const IC={rota:","const IC={foto:'M4 8h4l2-3h4l2 3h4v12H4zM12 10a4 4 0 100 8 4 4 0 000-8z',provas:'M5 3h14v18H5zM9 3v18M12 8h4M12 12h4',rota:")
+r("['areas','Áreas']","['areas','Vida']")
+r("'<b>Minha vida</b>'+NAV.map(","'<b>Minha vida</b>'+NAV.filter(z=>!['listas','terapia','dinheiro','cultura','lugares','desejos','paineis'].includes(z[0])).map(")
+r("r:'mais';const bt=[...NAV.slice(0,4),['mais','Mais']].map(([k,x])=>`<a href=\"#${k}\" class=","r:'areas';const bt=[...NAV.slice(0,4),['areas','Vida']].map(([k,x])=>`<a href=\"#${k}\" ${k==='areas'?'data-a=\"arv\" data-v=\"\"':''} class=")
+r("I=s.docs.map(d=>({c:0,...d.data(),id:d.id}))","I=s.docs.map(d=>comA({c:0,...d.data(),id:d.id}))")
+r("['st','Situação','sel',['Quero ir','Já fui']]","['d','Dia','date'],['st','Situação','sel',['Quero ir','Já fui']]")
+r("['v','Preço (R$)','money'],","['v','Preço (R$)','money'],['g0','Já tinha guardado (R$)','money'],")
+r("if(/^quero comprar\\b/.test(n))return{t:'desejo',x:X(sem(/^quero comprar (um |uma |o |a )?/)),area:area(x)||'',st:'Quero'};","""{const re=/^((eu )?(quero|queria|preciso|vou|pretendo|to querendo|estou querendo) (muito )?(comprar|trocar( de)?|juntar( dinheiro| grana)?( para| pra)?( comprar)?)|juntar( dinheiro| grana)?( para| pra)( comprar)?|quero (?=(um|uma|uns|umas) )) ?(um |uma |uns |umas |o |a |os |as )?/;if(re.test(n)){let y=sem(re),v='';const q=norm(y).match(/\\s*(,|por|de|custa|uns|r\\$|\\s)*\\s*(r\\$ ?)?(\\d[\\d.,]*)( reais| conto)?$/);if(q&&/r\\$|reais|conto|por|custa/.test(q[0])){v=num(q[3]);y=y.slice(0,y.length-q[0].length)}return{t:'desejo',x:X(y),area:area(y)||'Dinheiro',st:'Juntando dinheiro',...(v?{v}:{})}}}""")
+import re
+i=s.rindex('<script>\n')+9;q=s[i:]
+for x,y in [('Tarefas','Missões'),('Tarefa','Missão'),('Metas','Conquistas'),('Meta','Conquista'),('Hábitos','Rituais'),('Hábito','Ritual'),('Novo hábito','Novo ritual'),('Nova tarefa','Nova missão'),('Nova meta','Nova conquista'),('Tarefas do dia','Missões do dia')]:q=re.sub(r'(?<![\w.$])'+x+r'(?![\w:(=.$])',y,q)
+s=s[:i]+q
 i=s.rindex('<script>\n')+9;j=s.rindex('</script>');s=s[:i]+'function inicia(){\n'+s[i:j]+'\n}\ncarga();\n'+s[j:]
 s,k=R2.subn(r'<link rel="stylesheet" href="(https://fonts[^"]+)">',r'<meta name="fonte" content="\1">',s);assert k==1
 open('/home/user/bujo/painel/index.html','w').write(s)
