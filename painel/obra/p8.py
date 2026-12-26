@@ -7,10 +7,10 @@ def entre(a,b,novo):
     global s
     assert s.count(a)==1,(s.count(a),a);i=s.index(a);j=s.index(b,i);v=s[i:j];s=s[:i]+novo+s[j:];return v
 i=s.index('const Arte=(()=>{');j=s.index('\n})();\n',i)+7;a=s[i:j]
-arte=open('motor.js').read()+open('arte5.js').read()
+arte=open('pontos.js').read()+open('motor.js').read()+open('ceu.js').read()+open('arte5.js').read()
 s=s[:i]+arte+s[j:]
 entre('// RPG: XP',"const PAR=",'')
-entre("const LH=","const simb=",open('jogo.js').read()+'\n')
+entre("const LH=","const simb=",open('jogo.js').read()+'\n'+open('lore.js').read()+open('humor.js').read()+'\n')
 entre("inicio(){const{p,R,ts}=estado()","diario(){const h=",open('telas.js').read())
 entre("ok:(b,o)=>{ganho=!o.ok","hab:(b,o)",open('acoes.js').read())
 v=entre("terra:b=>",";\nfunction conta" if False else "\n",'')
@@ -19,11 +19,11 @@ r("['inicio','Início'],['tarefas','Tarefas'],['agenda','Agenda'],['metas','Meta
 r("const IC={diario:","const IC={rota:'M5 20c0-6 14-4 14-10a4 4 0 00-8 0M5 20a2 2 0 100-4 2 2 0 000 4zM15 4v6M15 4h5l-1.5 2L20 8h-5',heroi:'M12 3a4 4 0 100 8 4 4 0 000-8zM4 21c0-5 3-8 8-8s8 3 8 8z',diario:")
 r("if(!q&&r==='inicio')Arte.monta($('#mapaV'),$('#bonecoV'),placas(terras()))","if(!q&&['inicio','heroi'].includes(r))Arte.monta($('#mapaV'),$('#bonecoV'))")
 r("function desenha(){const r=rota(),q=norm($('#q').value.trim()),H=new Date();","function desenha(){const r=rota(),q=norm($('#q').value.trim()),H=new Date();document.body.classList.toggle('ini',r==='inicio'&&!q);")
-i=s.index('<dialog id="fx"');j=s.index('</dialog>',i)+9;s=s[:i]+'<dialog id="fx" aria-labelledby="fxh"></dialog><dialog id="foco" aria-labelledby="foh"></dialog>'+s[j:]
-r("document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');","$('#fx').addEventListener('cancel',e=>{e.preventDefault();A.fxok()});$('#foco').addEventListener('cancel',e=>{e.preventDefault();fechaF()});\ndocument.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const q=b.getBoundingClientRect();onde=[q.x+Math.min(q.width/2,60),q.y+q.height/2]}")
-r("U.ref=U.dia=ult;U.mes=ult.slice(0,7);desenha()}});","U.ref=U.dia=ult;U.mes=ult.slice(0,7);fazPlano();desenha()}});setInterval(()=>{if(ult!==hoje()&&!document.hidden){ult=hoje();fazPlano();desenha()}},6e4);")
+i=s.index('<dialog id="fx"');j=s.index('</dialog>',i)+9;s=s[:i]+'<dialog id="hum" aria-label="Humor"></dialog><dialog id="fx" aria-labelledby="fxh"></dialog><dialog id="foco" aria-labelledby="foh"></dialog>'+s[j:]
+r("document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');","$('#fx').addEventListener('cancel',e=>{e.preventDefault();A.fxok()});$('#foco').addEventListener('cancel',e=>{e.preventDefault();fechaF()});$('#hum').addEventListener('cancel',e=>{e.preventDefault();if(pronto)fechaH()});\ndocument.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const q=b.getBoundingClientRect();onde=[q.x+Math.min(q.width/2,60),q.y+q.height/2]}")
+r("U.ref=U.dia=ult;U.mes=ult.slice(0,7);desenha()}});","U.ref=U.dia=ult;U.mes=ult.slice(0,7);fazPlano();desenha();abreH()}});setInterval(()=>{if(ult!==hoje()&&!document.hidden){ult=hoje();fazPlano();desenha();abreH()}},6e4);")
 r("</style><script>try{",open('jogo.css').read()+"</style><script>try{")
-r("Arte.segue();desenha();scrollTo(0,0)}","desenha();Arte.segue();scrollTo(0,0)}")
+r("Arte.segue();desenha();scrollTo(0,0)}","desenha();Arte.segue();scrollTo(0,0);const m=$('#m');m.classList.remove('entra');void m.offsetWidth;m.classList.add('entra')}")
 r("A tela inicial é o jogo.","A tela inicial é o jogo: uma tarefa por vez, plano do dia, hábitos, baús, pets e a rota das conquistas.")
 r("const cor=a=>AR","const ICA={Casa:'M3 11l9-8 9 8v10h-6v-6H9v6H3z',Trabalho:'M3 8h18v12H3zM8 8V4h8v4M3 13h18','LEVI SINKO':'M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM5 11a7 7 0 0014 0M12 18v3','Saúde':'M12 20C5 15 3 12 3 8.5A4.5 4.5 0 0112 7a4.5 4.5 0 019 1.5C21 12 19 15 12 20zM12 9v6M9 12h6',Dinheiro:'M12 3a9 9 0 100 18 9 9 0 000-18zM15 9c-1-2-6-2-6 .5s6 1.5 6 4-5 2.5-6 .5M12 6v12','Bem-estar':'M12 20c-5 0-9-3-9-8 3 0 5 1 6 3-1-4 0-8 3-11 3 3 4 7 3 11 1-2 3-3 6-3 0 5-4 8-9 8z',Pessoas:'M9 4a3.5 3.5 0 100 7 3.5 3.5 0 000-7zM2 20c0-4 3-6 7-6s7 2 7 6M16 4.5a3.5 3.5 0 010 6.5M18 14.5c2.5.8 4 2.6 4 5.5',Lazer:'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',Cultura:'M4 4h7a2 2 0 011 1v15a3 3 0 00-2-1H4zM20 4h-7a2 2 0 00-1 1v15a3 3 0 012-1h6z',Estudos:'M2 9l10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6M22 9v6',Espiritualidade:'M12 3c4 4 6 7 6 11a6 6 0 01-12 0c0-2 1-4 3-5 0 2 1 3 2 3 1-3 1-6 1-9z',Hobbies:'M4 20l1-5L16 4l4 4L9 19z',x:'M5 12l5 5 9-10'};\nconst VIV={Casa:'#ff9f1c',Trabalho:'#4aa8ff','LEVI SINKO':'#ff4d5e','Saúde':'#00dc5a',Dinheiro:'#c3e81a','Bem-estar':'#2fe0d0',Pessoas:'#ff7fc0',Lazer:'#a884ff',Cultura:'#8fa2ff',Estudos:'#ffe600',Espiritualidade:'#e2b8ff',Hobbies:'#e3a878'},viv=a=>VIV[a]||'#d9d4e0',icA=a=>`<svg class=\"i ia\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"${ICA[a]||ICA.x}\"/></svg>`,tagA=a=>a?`<i class=\"tA\" style=\"background:${viv(a)}\" title=\"${a}\">${icA(a)}</i>`:'';\nconst cor=a=>AR")
 import re as R2
@@ -31,11 +31,16 @@ s,k=R2.subn(r'<i class="dot" style="background:\$\{cor\((a|r|U\.ar|o\.area)\)\}"
 r("${esc(o.x)}</span>${g.n?`<small>","${esc(o.x)}</span>${g.n?`<small>") if s.count("${esc(o.x)}</span>${g.n?`<small>")==1 else None
 #TAGROW
 r('''<span class="xp">+${xpDe(o)}</span></li>`;''','''${sa?tagA(o.area):''}<span class="xp">+${xpDe(o)}</span></li>`;''') if s.count('''<span class="xp">+${xpDe(o)}</span></li>`;''')==1 else print('linhas xp',s.count('''<span class="xp">+${xpDe(o)}</span></li>`;'''))
-r('<script>\n','<script src="arte.js"></script>\n<script>\n')
+r('<script>\n','<canvas class="ceu" id="ar" data-f="1" aria-hidden="true"></canvas><script src="arte.js"></script><script src="arte-h.js"></script>\n<script>\n')
 r("linhaH=o=>`<li class=\"row ${feitoH(o)?'done':''}\">${ck(o,feitoH(o),'hab')}","linhaH=o=>`<li class=\"row ${feitoH(o)?'done':''}\">${ck(o,feitoH(o),'hab')}${hbI(o)}")
 r("<a href=\"#${k}\">${ic(k)}${n}</a>`).join('')}</nav>`","<a href=\"#${k}\">${{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]===undefined?`<i class=\"tl\">${ic(k)}</i>`:`<img class=\"tl\" alt=\"\" src=\"${ARTE['tl'+{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]]}\">`}${n}</a>`).join('')}</nav>`")
 r("const z=placar();nv.innerHTML=`Nível ${z.n}<i><b style=\"width:${(z.x-z.de)/(z.ate-z.de)*100}%\"></b></i>`","nv.innerHTML=`Nível ${nivA(nCq())}<i><b style=\"width:${nCq()/totCq()*100}%\"></b></i>`")
 r("fxok:()=>$('#fx').close(),modo:b=>acha('rpg')&&muda('rpg',{modo:b.dataset.v}),","")
+r("const volta=d=>{if(!d)return;","const volta=d=>{if(!d){abreH();return}")
+r("confere();if(document.activeElement","if($('#hum').open)montaH();confere();if(document.activeElement")
+r("erro='Dados indisponíveis. Abra pelo app do Claude.';desenha();","erro='Dados indisponíveis. Abra pelo app do Claude.';fechaH();desenha();")
+r("erro='Sem resposta. Confira a internet.';desenha()","erro='Sem resposta. Confira a internet.';fechaH();desenha()")
+r("erro='A conexão caiu. Feche e abra de novo.';desenha()","erro='A conexão caiu. Feche e abra de novo.';fechaH();desenha()")
 s=s.replace('.500','.5')
 open('/home/user/bujo/painel/index.html','w').write(s)
 js=s[s.index('<script>\n')+9:s.rindex('</script>')];open('chk.js','w').write(js)
