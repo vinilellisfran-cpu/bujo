@@ -33,6 +33,7 @@ r("${esc(o.x)}</span>${g.n?`<small>","${esc(o.x)}</span>${g.n?`<small>") if s.co
 r('''<span class="xp">+${xpDe(o)}</span></li>`;''','''${sa?tagA(o.area):''}<span class="xp">+${xpDe(o)}</span></li>`;''') if s.count('''<span class="xp">+${xpDe(o)}</span></li>`;''')==1 else print('linhas xp',s.count('''<span class="xp">+${xpDe(o)}</span></li>`;'''))
 r('<script>\n','<canvas class="ceu" id="ar" data-f="1" aria-hidden="true"></canvas>'+open('carga.html').read()+'<script>\n')
 r("linhaH=o=>`<li class=\"row ${feitoH(o)?'done':''}\">${ck(o,feitoH(o),'hab')}","linhaH=o=>`<li class=\"row ${feitoH(o)?'done':''}\">${ck(o,feitoH(o),'hab')}${hbI(o)}")
+r('<span class="xp">+${xpDe(o)}</span></li>`,filhas=','${feitoH(o)&&!temPa(o)?camP(o):`<span class="xp">+${xpDe(o)}</span>`}</li>`,filhas=')
 r("<a href=\"#${k}\">${ic(k)}${n}</a>`).join('')}</nav>`","<a href=\"#${k}\">${{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]===undefined?`<i class=\"tl\">${ic(k)}</i>`:`<img class=\"tl\" alt=\"\" src=\"${ARTE['tl'+{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]]}\">`}${n}</a>`).join('')}</nav>`")
 r("const z=placar();nv.innerHTML=`Nível ${z.n}<i><b style=\"width:${(z.x-z.de)/(z.ate-z.de)*100}%\"></b></i>`","nv.innerHTML=`Nível ${nivA(nCq())}<i><b style=\"width:${nCq()/totCq()*100}%\"></b></i>`")
 r("fxok:()=>$('#fx').close(),modo:b=>acha('rpg')&&muda('rpg',{modo:b.dataset.v}),","")
