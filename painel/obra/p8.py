@@ -66,6 +66,7 @@ r("dica();toast(destino(o),","dica();const oi=o.id;setTimeout(()=>IA&&novoV(acha
 r("['heroi','Herói'],","['heroi','Herói'],['provas','Diário'],")
 r("areas(){return vidaV()","provas(){return provasV()},areas(){return vidaV()")
 r("const IC={rota:","const IC={foto:'M4 8h4l2-3h4l2 3h4v12H4zM12 10a4 4 0 100 8 4 4 0 000-8z',provas:'M5 3h14v18H5zM9 3v18M12 8h4M12 12h4',rota:")
+r("pend=false;desenha()}},150));","pend=false;desenha()}},700));")
 r("['areas','Áreas']","['areas','Vida']")
 r("'<b>Minha vida</b>'+NAV.map(","'<b>Minha vida</b>'+NAV.filter(z=>!['listas','terapia','dinheiro','cultura','lugares','desejos','paineis'].includes(z[0])).map(")
 r("r:'mais';const bt=[...NAV.slice(0,4),['mais','Mais']].map(([k,x])=>`<a href=\"#${k}\" class=","r:'areas';const bt=[...NAV.slice(0,4),['areas','Vida']].map(([k,x])=>`<a href=\"#${k}\" ${k==='areas'?'data-a=\"arv\" data-v=\"\"':''} class=")

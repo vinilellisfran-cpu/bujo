@@ -221,3 +221,5 @@ img:not([src]),img[src=""],img[src="undefined"]{visibility:hidden}
 .gol #agora{animation:none}.gol #hj{animation:trem .38s}
 #mj .mrh{width:100%;display:flex;align-items:center;justify-content:space-between}#mj .mrh h3{margin:0}#mj .ene{margin-top:14px}
 @media(prefers-reduced-motion:reduce){.gol #hj{animation:none}}
+.esq{display:block;width:100%;margin-top:14px;min-height:92px;font-size:18px;line-height:26px;font-weight:500;border-radius:18px;padding:14px 16px;background:#fff!important;color:#17151d!important;resize:vertical}#foco .esq{max-width:460px;margin-inline:auto}
+.lido{display:grid;gap:8px;margin-top:14px}.lido p{margin:0;background:#ffffff14;color:inherit;border-radius:14px;padding:10px 14px;font-size:17px;line-height:24px;white-space:pre-wrap;box-shadow:inset 3px 0 0 var(--fx,#a855f7)}.wri{margin-top:18px}.wri h4{display:flex;gap:10px;align-items:center;margin:0;font-size:17px}.wri .lido p{background:color-mix(in srgb,currentColor 8%,transparent)}.ptl small{display:inline-block;width:100%;font-size:15px;color:#fff;white-space:pre-wrap;font-weight:500}
