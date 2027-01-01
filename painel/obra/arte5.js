@@ -50,7 +50,7 @@ for(const e of['pointerdown','wheel','touchstart'])rol.addEventListener(e,()=>se
 function pede(m){Fila.pede('r'+m,2);Fila.pede('e',2);Fila.pede('p',5);Fila.pede('x',6);Fila.pede('m'+m,9)}
 const rosto=(e,c='')=>{const k=ARTE[`r${G.md[1]}_${e}`];return k?Vivo.el(`r${G.md[1]}_${e}`,3,G.md,0,'ros '+c):''};
 const forN=()=>Math.min(trajeN(G.cq),G.eq?.traje?+pz(G.eq.traje)[1]:99);
-return{G,X,forN,retrato,petS,icone,pede,rosto,CQI,matiz,solta,feliz,MAT,RAR,PEC,PETS,TRAJ,trajeN,arteT,silh,nomeP,rarP,segue(){segue=true;if(visto())mexe()},
+return{G,X,forN,retrato,petS,icone,tinta,aurea,pede,rosto,CQI,matiz,solta,feliz,MAT,RAR,PEC,PETS,TRAJ,trajeN,arteT,silh,nomeP,rarP,segue(){segue=true;if(visto())mexe()},
 voa(t){segue=false;const x=t<=G.reg?Math.max(0,P[0]*sc-rol.clientWidth*.36):Math.min(rol.scrollWidth,(pasP()*(t-G.reg)+larP()*.4-cx1.clientWidth/2)/VPf());if(t<=G.reg)segue=true;rol.scrollTo({left:x,behavior:reduce?'auto':'smooth'})},onde1:()=>perto1(),
 monta(a,b){const sl=SL;if(a)a.replaceWith(cx1);if(b)b.replaceWith(bon);tam();pinta();if(!P)P=[alvo()[0]-46,alvo()[1]];poe();if(!a)return;if(segue)centra();else rol.scrollLeft=sl;passa();mexe()}}
 })();

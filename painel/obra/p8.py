@@ -10,7 +10,7 @@ i=s.index('const Arte=(()=>{');j=s.index('\n})();\n',i)+7;a=s[i:j]
 arte=open('pontos.js').read()+open('recorte.js').read()+open('motor.js').read()+open('ceu.js').read()+open('arte5.js').read()
 s=s[:i]+arte+s[j:]
 entre('// RPG: XP',"const PAR=",'')
-entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('sims.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
+entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('metas.js').read()+open('sims.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
 entre("inicio(){const{p,R,ts}=estado()","diario(){const h=",open('telas.js').read())
 entre("ok:(b,o)=>{ganho=!o.ok","hab:(b,o)",open('acoes.js').read())
 v=entre("terra:b=>",";\nfunction conta" if False else "\n",'')
@@ -60,10 +60,24 @@ r("nota:()=>({d:U.dd})","nota:()=>({d:hoje()})")
 r("'<p class=\"empty\">Nenhum atalho ainda.</p>'}</div>`}","'<p class=\"empty\">Nenhum atalho ainda.</p>'}</div><label class=\"btn s\" style=\"justify-self:start;cursor:pointer\">Trazer cópia do bullet journal<input type=\"file\" id=\"copia\" accept=\"application/json,.json\" hidden></label>`}")
 r("metas do ano e do mês com passos, bullet journal com registro diário, agenda","metas do ano e do mês com passos, agenda")
 r("// Metas com passos, usadas em Metas, Bullet journal e RPG","// Metas com passos, usadas em Metas e no jogo")
+# Metas 2027: tipos, focos, calendário
+r("const feitoH=h=>h.q==='Toda semana'?Object.keys(h.m||{}).some(d=>h.m[d]&&d>=seg1(hoje())&&d<=hoje()):!!h.m?.[hoje()];","const feitoH=h=>diario(h)?!!h.m?.[hoje()]:contH(h)>=vzs(h);")
+r("if(!b.dataset.v&&o.q==='Toda semana'&&feitoH(o)){","if(!b.dataset.v&&!diario(o)&&vzs(o)<2&&feitoH(o)){")
+r("ganho=!on;muda(o.id,{m:{[d]:!on}})}","ganho=!on;ulA=o.id;if(!on&&d===hoje())come(b,o);muda(o.id,{m:{[d]:!on}})}")
+r("['q','Frequência','sel',['Todo dia','Toda semana']]","['q','Frequência','sel',()=>FRQ],['vz','Quantas vezes','number']")
+r("filter(o=>o.meta===id).sort((a,b)=>(a.e||999)","filter(o=>o.meta===id&&!foraP(id,o.id)).sort((a,b)=>(a.e||999)")
+r("const prog=o=>{const l=","const prog=o=>{const cs=consM(o.id);if(cs){const p=Math.min(12,niv(cs).p);return{f:o.ok?12:p,n:12,p:o.ok?100:Math.round(p/12*100)}}const l=")
+r("const t=de('tarefa').filter(o=>!o.passo||","const t=de('tarefa').filter(o=>o.ok||o.d||!acha(o.meta)||noFoco(acha(o.meta))&&passosF(acha(o.meta)).includes(o)).filter(o=>!o.passo||")
+i=s.index("habitos(){const l=de('habito')");j=s.index("\ndinheiro(){",i);s=s[:i]+"habitos(){return `<div class=\"hd\"><h2>Hábitos</h2>${mais('habito','Novo hábito')}</div>${calV()||'<p class=\"empty\">Nenhum hábito ainda.</p>'}`},"+s[j:]
+r("[['ano','Ano'],['mes','Mês'],['plano','Plano']].map(([k,n])=>","ABM.map(([k,n])=>")
+r("if(U.mv==='mes'){","if(!['ano','mes','plano'].includes(U.mv))return h+abaM(U.mv);if(U.mv==='mes'){")
+r("mv:'ano'","mv:'foco'")
+r('<h2>Metas</h2><div class="tabs">','<h2>Metas</h2><div class="tabs abm">')
+r("X=s=>cap((s||x).trim()||txt.trim()),sem=re=>{const q=norm(x).match(re);return q&&norm(x).length===x.length?x.slice(q[0].length):x};","X=s=>cap((s||x).trim()||txt.trim()),sem=re=>{const q=norm(x).match(re);return q&&norm(x).length===x.length?x.slice(q[0].length):x};{const q=n.match(/\\b(todo dia|todos os dias|toda semana|semana sim,? semana nao|todo mes|todo trimestre)\\b/);if(q&&n.length===x.length&&!/^(gastei|paguei|recebi|ganhei)/.test(n)){const y=(x.slice(0,q.index)+' '+x.slice(q.index+q[0].length)).replace(/\\s+/g,' ').replace(/^[\\s,:]+|[\\s,:]+$/g,'');if(y)return{t:'habito',x:cap(y),area:area(y)||'Bem-estar',q:/dia/.test(q[0])?'Todo dia':/sim/.test(q[0])?SIM:/mes/.test(q[0])?'Todo mês':/trim/.test(q[0])?'Todo trimestre':'Toda semana'}}}")
 # Vida: o menu vira as áreas do personagem
 i=s.index("areas(){const m=hoje()");j=s.index("}});",i);s=s[:i]+"areas(){return vidaV()"+s[j:]
 i=s.index("mais(){return `<h2>Mais</h2>");j=s.index("</nav>`}",i)+7;s=s[:i]+"mais(){return vidaV()"+s[j:]
-r("dica();toast(destino(o),","dica();const oi=o.id;setTimeout(()=>IA&&novoV(acha(oi))&&planeja(acha(oi),0,v),500);toast(o.t==='desejo'?'Entrou no cofre':'Entrou na jornada',")
+r("dica();toast(destino(o),","dica();const oi=o.id;setTimeout(()=>IA&&novoV(acha(oi))&&planeja(acha(oi),0,v),500);toast(o.t==='desejo'?'Entrou no cofre':o.t==='habito'?diario(o)?'Entrou na fila de hábitos':'Entrou nos hábitos':'Entrou na jornada',")
 r("['heroi','Herói'],","['heroi','Herói'],['provas','Diário'],")
 r("areas(){return vidaV()","provas(){return provasV()},areas(){return vidaV()")
 r("const IC={rota:","const IC={foto:'M4 8h4l2-3h4l2 3h4v12H4zM12 10a4 4 0 100 8 4 4 0 000-8z',provas:'M5 3h14v18H5zM9 3v18M12 8h4M12 12h4',rota:")
@@ -80,7 +94,7 @@ r("['v','Preço (R$)','money'],","['v','Preço (R$)','money'],['g0','Já tinha g
 r("if(/^quero comprar\\b/.test(n))return{t:'desejo',x:X(sem(/^quero comprar (um |uma |o |a )?/)),area:area(x)||'',st:'Quero'};","""{const re=/^((eu )?(quero|queria|preciso|vou|pretendo|to querendo|estou querendo) (muito )?(comprar|trocar( de)?|juntar( dinheiro| grana)?( para| pra)?( comprar)?)|juntar( dinheiro| grana)?( para| pra)( comprar)?|quero (?=(um|uma|uns|umas) )) ?(um |uma |uns |umas |o |a |os |as )?/;if(re.test(n)){let y=sem(re),v='';const q=norm(y).match(/\\s*(,|por|de|custa|uns|r\\$|\\s)*\\s*(r\\$ ?)?(\\d[\\d.,]*)( reais| conto)?$/);if(q&&/r\\$|reais|conto|por|custa/.test(q[0])){v=num(q[3]);y=y.slice(0,y.length-q[0].length)}return{t:'desejo',x:X(y),area:area(y)||'Dinheiro',st:'Juntando dinheiro',...(v?{v}:{})}}}""")
 import re
 i=s.rindex('<script>\n')+9;q=s[i:]
-for x,y in [('Tarefas','Missões'),('Tarefa','Missão'),('Metas','Conquistas'),('Meta','Conquista'),('Hábitos','Rituais'),('Hábito','Ritual'),('Novo hábito','Novo ritual'),('Nova tarefa','Nova missão'),('Nova meta','Nova conquista'),('Tarefas do dia','Missões do dia')]:q=re.sub(r'(?<![\w.$])'+x+r'(?![\w:(=.$])',y,q)
+for x,y in [('Tarefas','Missões'),('Tarefa','Missão'),('Nova tarefa','Nova missão'),('Tarefas do dia','Missões do dia')]:q=re.sub(r'(?<![\w.$])'+x+r'(?![\w:(=.$])',y,q)
 s=s[:i]+q
 i=s.rindex('<script>\n')+9;j=s.rindex('</script>');s=s[:i]+'function inicia(){\n'+s[i:j]+'\n}\ncarga();\n'+s[j:]
 s,k=R2.subn(r'<link rel="stylesheet" href="(https://fonts[^"]+)">',r'<meta name="fonte" content="\1">',s);assert k==1
