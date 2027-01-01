@@ -1,7 +1,7 @@
 // Tela cheia: nada rola. O que não cabe na tela vira página, no dedo ou na seta
 const MEN=[['pet',()=>petN(+petI()),()=>ARTE[`pr${petI()}_${petE().cara}`]],['semana',()=>'Semana',()=>ARTE.tl0],['historia',()=>'História',()=>ARTE.tl1],['evolucao',()=>'Evolução',()=>ARTE.tf0]],
 avisoM=k=>k==='semana'?!!fechV():k==='pet'?petE().r:k==='evolucao'?!!baus().length:0,
-menuV=()=>`<nav class="s-l" aria-label="Jogo">${MEN.map(([k,n,im])=>`<a href="#${k}"><i><img alt="" src="${im()||''}"></i><b>${esc(n())}</b>${avisoM(k)?'<u></u>':''}</a>`).join('')}</nav>`,
+menuV=()=>`<button class="s-t" popovertarget="men" aria-label="Menu">${avisoM('pet')||avisoM('semana')?'<u></u>':''}<i></i><i></i><i></i></button><nav class="s-l" id="men" popover aria-label="Menu">${MEN.map(([k,n,im])=>`<a href="#${k}"><img alt="" src="${im()||''}"><b>${esc(n())}</b>${avisoM(k)?'<u></u>':''}</a>`).join('')}<button data-a="tema">${ic(document.documentElement.dataset.tema==='escuro'?'sol':'lua')}<b>${document.documentElement.dataset.tema==='escuro'?'Tema claro':'Tema escuro'}</b></button></nav>`,
 diaS=()=>{const l=diaH(),v=l.length>5?[...l].sort((a,b)=>feitoH(a)-feitoH(b)).slice(0,5):l;return l.length?`<div class="s-5" role="group" aria-label="Todo dia">${v.map(fxB).join('')}</div>`:''},
 hdT=x=>`<div class="hd"><h2>${x}</h2></div>`,
 enerV=()=>`<section class="card" id="mj"><h3>Energia</h3><div class="ene">${chips('ene',PL()?.e,ENE())}</div><button class="add" data-a="maisHoje">Pôr mais uma em hoje</button></section>`;
