@@ -10,14 +10,14 @@ i=s.index('const Arte=(()=>{');j=s.index('\n})();\n',i)+7;a=s[i:j]
 arte=open('pontos.js').read()+open('recorte.js').read()+open('motor.js').read()+open('ceu.js').read()+open('arte5.js').read()
 s=s[:i]+arte+s[j:]
 entre('// RPG: XP',"const PAR=",'')
-entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('metas.js').read()+open('sims.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
+entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('metas.js').read()+open('sims.js').read()+open('app.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
 entre("inicio(){const{p,R,ts}=estado()","diario(){const h=",open('telas.js').read())
 entre("ok:(b,o)=>{ganho=!o.ok","hab:(b,o)",open('acoes.js').read())
 v=entre("terra:b=>",";\nfunction conta" if False else "\n",'')
 open('v.txt','w').write(v)
 r("['inicio','Início'],['tarefas','Tarefas'],['agenda','Agenda'],['metas','Metas'],","['inicio','Início'],['rota','Rota'],['agenda','Agenda'],['heroi','Herói'],['tarefas','Tarefas'],['metas','Metas'],")
 r("const IC={diario:","const IC={rota:'M5 20c0-6 14-4 14-10a4 4 0 00-8 0M5 20a2 2 0 100-4 2 2 0 000 4zM15 4v6M15 4h5l-1.5 2L20 8h-5',heroi:'M12 3a4 4 0 100 8 4 4 0 000-8zM4 21c0-5 3-8 8-8s8 3 8 8z',diario:")
-r("if(!q&&r==='inicio')Arte.monta($('#mapaV'),$('#bonecoV'),placas(terras()))","if(!q&&['inicio','heroi'].includes(r)){Arte.monta($('#mapaV'),$('#bonecoV'));$('#inV')?.replaceWith(INB);if(fxO)CX.focus({preventScroll:true})}")
+r("if(!q&&r==='inicio')Arte.monta($('#mapaV'),$('#bonecoV'),placas(terras()))","if(!q&&['inicio','heroi'].includes(r)){Arte.monta($('#mapaV'),$('#bonecoV'));}")
 r("function desenha(){const r=rota(),q=norm($('#q').value.trim()),H=new Date();","function desenha(){const r=rota(),q=norm($('#q').value.trim()),H=new Date();document.body.classList.toggle('ini',r==='inicio'&&!q);")
 i=s.index('<dialog id="fx"');j=s.index('</dialog>',i)+9;s=s[:i]+'<dialog id="hum" aria-label="Humor"></dialog><dialog id="fx" aria-labelledby="fxh"></dialog><dialog id="foco" aria-labelledby="foh"></dialog>'+s[j:]
 r("document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');","$('#fx').addEventListener('cancel',e=>{e.preventDefault();A.fxok()});$('#foco').addEventListener('cancel',e=>{e.preventDefault();fechaF()});$('#hum').addEventListener('cancel',e=>{e.preventDefault();if(pronto)fechaH()});\ndocument.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const q=b.getBoundingClientRect();onde=[q.x+Math.min(q.width/2,60),q.y+q.height/2]}")
@@ -93,6 +93,21 @@ r("['st','Situação','sel',['Quero ir','Já fui']]","['d','Dia','date'],['st','
 r("['v','Preço (R$)','money'],","['v','Preço (R$)','money'],['g0','Já tinha guardado (R$)','money'],")
 r("if(/^quero comprar\\b/.test(n))return{t:'desejo',x:X(sem(/^quero comprar (um |uma |o |a )?/)),area:area(x)||'',st:'Quero'};","""{const re=/^((eu )?(quero|queria|preciso|vou|pretendo|to querendo|estou querendo) (muito )?(comprar|trocar( de)?|juntar( dinheiro| grana)?( para| pra)?( comprar)?)|juntar( dinheiro| grana)?( para| pra)( comprar)?|quero (?=(um|uma|uns|umas) )) ?(um |uma |uns |umas |o |a |os |as )?/;if(re.test(n)){let y=sem(re),v='';const q=norm(y).match(/\\s*(,|por|de|custa|uns|r\\$|\\s)*\\s*(r\\$ ?)?(\\d[\\d.,]*)( reais| conto)?$/);if(q&&/r\\$|reais|conto|por|custa/.test(q[0])){v=num(q[3]);y=y.slice(0,y.length-q[0].length)}return{t:'desejo',x:X(y),area:area(y)||'Dinheiro',st:'Juntando dinheiro',...(v?{v}:{})}}}""")
 import re
+# Tela cheia
+r("$('#hero .pe').append(INB);$('#oi')","$('#oi')")
+r("$('#hero .pe').append(INB);","anE.innerHTML='<h2>Anotar</h2>';anE.append(INB);")
+r("caixa:()=>{$('#q').value='';if(rota()!=='inicio')history.replaceState(null,'','#inicio');desenha();scrollTo(0,0);$('#cx').focus()},","caixa:()=>{anE.showModal();CX.focus()},")
+r("$('#cx').value='';dica();const oi=o.id;","$('#cx').value='';dica();anE.close();const oi=o.id;")
+r("if(k)m.querySelector(k)?.focus({preventScroll:true})}","pagina();if(k)(m.querySelector(k)||cabE.querySelector(k))?.focus({preventScroll:true})}")
+r("k=m.contains(f)&&f.dataset.a?","k=(m.contains(f)||cabE.contains(f))&&f.dataset.a?")
+r("document.body.classList.toggle('ini',r==='inicio'&&!q);","document.body.classList.toggle('ini',r==='inicio'&&!q);document.body.classList.toggle('busca',!!q||r==='areas'&&!U.ar);")
+r("m.innerHTML=`<p class=\"empty\">${erro||'Carregando…'}</p>`;return}","m.innerHTML=`<p class=\"empty\">${erro||'Carregando…'}</p>`;pagina(0);return}")
+r("desenha();Arte.segue();scrollTo(0,0);const m=$('#m');","pgA=0;desenha();Arte.segue();const m=$('#m');")
+r("const bk=NAV.slice(0,4).some(x=>x[0]===r)?r:'areas'","const bk=TELAS[r]?'inicio':NAV.slice(0,4).some(x=>x[0]===r)?r:'areas'")
+r('<meta name="viewport" content="width=device-width,initial-scale=1">','<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-visual"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0b0b0f">')
+i=s.index('<div class="wk"><i></i>');j=s.index("</div></section>`},",i)
+s=s[:i]+"""<ul class="agd">${(l=>l.length?l.map(o=>o.t==='tarefa'?tarefa(o,1):`<li class="row"><span class="tg hrA" style="--c:${cx(o)}">${o.h?esc(o.h)+(o.h2?'<br>'+esc(o.h2):''):'Dia todo'}</span><button class="tx" ${o.id?`data-a="ed" data-id="${o.id}"`:'disabled'}><span>${esc(o.x)}</span></button></li>`).join(''):'<li class="empty">Nada neste dia.</li>')([...doDia(sel),...de('bloco').filter(b=>(b.dias||[]).includes(D(sel).getDay()))].sort((a,b)=>(a.h||'').localeCompare(b.h||'')))}</ul>"""+s[j+6:]
+i=s.index("const col=d=>{const w=D(d).getDay()");j=s.index("const f=D(ds[6]);",i);s=s[:i]+s[j:]
 i=s.rindex('<script>\n')+9;q=s[i:]
 for x,y in [('Tarefas','Missões'),('Tarefa','Missão'),('Nova tarefa','Nova missão'),('Tarefas do dia','Missões do dia')]:q=re.sub(r'(?<![\w.$])'+x+r'(?![\w:(=.$])',y,q)
 s=s[:i]+q
