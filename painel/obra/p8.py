@@ -10,7 +10,7 @@ i=s.index('const Arte=(()=>{');j=s.index('\n})();\n',i)+7;a=s[i:j]
 arte=open('pontos.js').read()+open('recorte.js').read()+open('motor.js').read()+open('ceu.js').read()+open('arte5.js').read()
 s=s[:i]+arte+s[j:]
 entre('// RPG: XP',"const PAR=",'')
-entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('metas.js').read()+open('sims.js').read()+open('app.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
+entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('metas.js').read()+open('sims.js').read()+open('app.js').read()+'\n'+open('volta.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
 entre("inicio(){const{p,R,ts}=estado()","diario(){const h=",open('telas.js').read())
 entre("ok:(b,o)=>{ganho=!o.ok","hab:(b,o)",open('acoes.js').read())
 v=entre("terra:b=>",";\nfunction conta" if False else "\n",'')
@@ -19,7 +19,7 @@ r("['inicio','Início'],['tarefas','Tarefas'],['agenda','Agenda'],['metas','Meta
 r("const IC={diario:","const IC={rota:'M5 20c0-6 14-4 14-10a4 4 0 00-8 0M5 20a2 2 0 100-4 2 2 0 000 4zM15 4v6M15 4h5l-1.5 2L20 8h-5',heroi:'M12 3a4 4 0 100 8 4 4 0 000-8zM4 21c0-5 3-8 8-8s8 3 8 8z',diario:")
 r("if(!q&&r==='inicio')Arte.monta($('#mapaV'),$('#bonecoV'),placas(terras()))","if(!q&&['inicio','heroi'].includes(r)){Arte.monta($('#mapaV'),$('#bonecoV'));}")
 r("function desenha(){const r=rota(),q=norm($('#q').value.trim()),H=new Date();","function desenha(){const r=rota(),q=norm($('#q').value.trim()),H=new Date();document.body.classList.toggle('ini',r==='inicio'&&!q);")
-i=s.index('<dialog id="fx"');j=s.index('</dialog>',i)+9;s=s[:i]+'<dialog id="hum" aria-label="Humor"></dialog><dialog id="fx" aria-labelledby="fxh"></dialog><dialog id="foco" aria-labelledby="foh"></dialog>'+s[j:]
+i=s.index('<dialog id="fx"');j=s.index('</dialog>',i)+9;s=s[:i]+'<dialog id="hum" aria-label="Humor"></dialog><dialog id="sair" aria-labelledby="sah"></dialog><dialog id="fx" aria-labelledby="fxh"></dialog><dialog id="foco" aria-labelledby="foh"></dialog>'+s[j:]
 r("document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');","$('#fx').addEventListener('cancel',e=>{e.preventDefault();A.fxok()});$('#foco').addEventListener('cancel',e=>{e.preventDefault();fechaF()});$('#hum').addEventListener('cancel',e=>{e.preventDefault();if(pronto)fechaH()});\ndocument.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b){const q=b.getBoundingClientRect();onde=[q.x+Math.min(q.width/2,60),q.y+q.height/2]}")
 r("U.ref=U.dia=ult;U.mes=ult.slice(0,7);desenha()}});","U.ref=U.dia=ult;U.mes=ult.slice(0,7);fazPlano();desenha();abreH()}});setInterval(()=>{if(ult!==hoje()&&!document.hidden){ult=hoje();fazPlano();desenha();abreH()}},6e4);")
 r("</style><script>try{",open('jogo.css').read()+"</style><script>try{")
@@ -93,7 +93,7 @@ r("['st','Situação','sel',['Quero ir','Já fui']]","['d','Dia','date'],['st','
 r("['v','Preço (R$)','money'],","['v','Preço (R$)','money'],['g0','Já tinha guardado (R$)','money'],")
 r("if(/^quero comprar\\b/.test(n))return{t:'desejo',x:X(sem(/^quero comprar (um |uma |o |a )?/)),area:area(x)||'',st:'Quero'};","""{const re=/^((eu )?(quero|queria|preciso|vou|pretendo|to querendo|estou querendo) (muito )?(comprar|trocar( de)?|juntar( dinheiro| grana)?( para| pra)?( comprar)?)|juntar( dinheiro| grana)?( para| pra)( comprar)?|quero (?=(um|uma|uns|umas) )) ?(um |uma |uns |umas |o |a |os |as )?/;if(re.test(n)){let y=sem(re),v='';const q=norm(y).match(/\\s*(,|por|de|custa|uns|r\\$|\\s)*\\s*(r\\$ ?)?(\\d[\\d.,]*)( reais| conto)?$/);if(q&&/r\\$|reais|conto|por|custa/.test(q[0])){v=num(q[3]);y=y.slice(0,y.length-q[0].length)}return{t:'desejo',x:X(y),area:area(y)||'Dinheiro',st:'Juntando dinheiro',...(v?{v}:{})}}}""")
 import re
-r("ok:'M5 12l5 5 9-10'","ok:'M5 12l5 5 9-10',rel:'M12 5a8 8 0 100 16 8 8 0 000-16zM12 9v4l3 2M9 2h6'")
+r("ok:'M5 12l5 5 9-10'","ok:'M5 12l5 5 9-10',rel:'M12 5a8 8 0 100 16 8 8 0 000-16zM12 9v4l3 2M9 2h6',rai:'M13 2L4 14h7l-1 8 9-12h-7z'")
 r("tarefas(){const t=de('tarefa').filter(o=>o.ok||o.d||","tarefas(){if(U.arq){const l=I.filter(o=>o.t==='tarefa'&&o.arq&&!o.ok);return `<div class=\"hd\"><h2>Arquivadas</h2><div class=\"tabs\"><button data-a=\"arqs\">Voltar</button></div></div><div class=\"g2\">${AR.map(a=>[a.n,l.filter(o=>o.area===a.n)]).concat([['',l.filter(o=>!o.area)]]).filter(z=>z[1].length).map(([a,q])=>`<section class=\"card\"><div class=\"ch\">${tagA(a)}<h3>${a||'Sem área'}</h3><span class=\"cap\">${q.length}</span></div><ul>${q.map(o=>`<li class=\"row\"><span class=\"tx\"><span>${esc(o.x)}</span></span><button class=\"btn s\" data-a=\"volta\" data-id=\"${o.id}\" aria-label=\"Trazer de volta: ${esc(o.x)}\">Trazer</button></li>`).join('')}</ul></section>`).join('')}</div>`}const t=de('tarefa').filter(o=>o.ok||o.d||o.od<100||")
 r(".filter(o=>!o.passo||o.d||o.pz&&",".filter(o=>!o.passo||o.d||o.od<100||o.pz&&")
 r('aria-pressed="${U.feitas}">Mostrar feitas</button>','aria-pressed="${U.feitas}">Feitas</button><button data-a="arqs">Arquivadas</button>')
@@ -118,6 +118,9 @@ i=s.index("const col=d=>{const w=D(d).getDay()");j=s.index("const f=D(ds[6]);",i
 i=s.rindex('<script>\n')+9;q=s[i:]
 for x,y in [('Tarefas','Missões'),('Tarefa','Missão'),('Nova tarefa','Nova missão'),('Tarefas do dia','Missões do dia')]:q=re.sub(r'(?<![\w.$])'+x+r'(?![\w:(=.$])',y,q)
 s=s[:i]+q
+# Voltar do aparelho: toda troca de tela passa pelo mesmo caminho
+s,k=re.subn(r'location\.hash=(?![=])','IRH.h=',s);print('telas',k)
+s,k=re.subn(r"addEventListener\('hashchange',\(\)=>\{\$\('#q'\).*?classList\.add\('entra'\)\}\);",'',s,flags=re.S);assert k==1
 i=s.rindex('<script>\n')+9;j=s.rindex('</script>');s=s[:i]+'function inicia(){\n'+s[i:j]+'\n}\ncarga();\n'+s[j:]
 s,k=R2.subn(r'<link rel="stylesheet" href="(https://fonts[^"]+)">',r'<meta name="fonte" content="\1">',s);assert k==1
 open('/home/user/bujo/painel/index.html','w').write(s)
