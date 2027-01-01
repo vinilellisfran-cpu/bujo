@@ -6,7 +6,7 @@ diaS=()=>{const l=diaH(),v=l.length>5?[...l].sort((a,b)=>feitoH(a)-feitoH(b)).sl
 hdT=x=>`<div class="hd"><h2>${x}</h2></div>`,
 enerV=()=>`<section class="card" id="mj"><h3>Energia</h3><div class="ene">${chips('ene',PL()?.e,ENE())}</div><button class="add" data-a="maisHoje">Pôr mais uma em hoje</button></section>`;
 const TELAS={
-hoje(){const d=new Date(),ev=eventos(iso(plus(d,1)),iso(plus(d,14))).slice(0,3);return `${hdT(`${cap(SEML[d.getDay()])}, ${d.getDate()} de ${MES[d.getMonth()]}`)}${novoTri()}${deHoje()}${novasV()}${ontem()}${enerV()}${ev.length?`<section class="card"><h3>Próximos dias</h3><ul>${ev.map(evento).join('')}</ul></section>`:''}`},
+hoje(){const d=new Date(),ev=eventos(iso(plus(d,1)),iso(plus(d,14))).slice(0,3);return `${hdT(`${cap(SEML[d.getDay()])}, ${d.getDate()} de ${MES[d.getMonth()]}`)}${novoTri()}${deHoje()}${enerV()}${ev.length?`<section class="card"><h3>Próximos dias</h3><ul>${ev.map(evento).join('')}</ul></section>`:''}`},
 pet(){return hdT(esc(petN(+petI())))+petV1()+petsV()},semana(){return hdT('Semana')+fechV()+semV()},historia(){return hdT('História')+hqV()},evolucao(){return hdT('Evolução')+evoV()+cacaV()+cofreV()}};
 const pgE=document.createElement('nav');pgE.id='pag';pgE.setAttribute('aria-label','Páginas');$('#m').after(pgE);
 const cabE=document.createElement('div');cabE.id='cab';$('#m').before(cabE);

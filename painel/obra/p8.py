@@ -93,7 +93,14 @@ r("['st','Situação','sel',['Quero ir','Já fui']]","['d','Dia','date'],['st','
 r("['v','Preço (R$)','money'],","['v','Preço (R$)','money'],['g0','Já tinha guardado (R$)','money'],")
 r("if(/^quero comprar\\b/.test(n))return{t:'desejo',x:X(sem(/^quero comprar (um |uma |o |a )?/)),area:area(x)||'',st:'Quero'};","""{const re=/^((eu )?(quero|queria|preciso|vou|pretendo|to querendo|estou querendo) (muito )?(comprar|trocar( de)?|juntar( dinheiro| grana)?( para| pra)?( comprar)?)|juntar( dinheiro| grana)?( para| pra)( comprar)?|quero (?=(um|uma|uns|umas) )) ?(um |uma |uns |umas |o |a |os |as )?/;if(re.test(n)){let y=sem(re),v='';const q=norm(y).match(/\\s*(,|por|de|custa|uns|r\\$|\\s)*\\s*(r\\$ ?)?(\\d[\\d.,]*)( reais| conto)?$/);if(q&&/r\\$|reais|conto|por|custa/.test(q[0])){v=num(q[3]);y=y.slice(0,y.length-q[0].length)}return{t:'desejo',x:X(y),area:area(y)||'Dinheiro',st:'Juntando dinheiro',...(v?{v}:{})}}}""")
 import re
-# Tela cheia
+r("ok:'M5 12l5 5 9-10'","ok:'M5 12l5 5 9-10',rel:'M12 5a8 8 0 100 16 8 8 0 000-16zM12 9v4l3 2M9 2h6'")
+r("tarefas(){const t=de('tarefa').filter(o=>o.ok||o.d||","tarefas(){if(U.arq){const l=I.filter(o=>o.t==='tarefa'&&o.arq&&!o.ok);return `<div class=\"hd\"><h2>Arquivadas</h2><div class=\"tabs\"><button data-a=\"arqs\">Voltar</button></div></div><div class=\"g2\">${AR.map(a=>[a.n,l.filter(o=>o.area===a.n)]).concat([['',l.filter(o=>!o.area)]]).filter(z=>z[1].length).map(([a,q])=>`<section class=\"card\"><div class=\"ch\">${tagA(a)}<h3>${a||'Sem área'}</h3><span class=\"cap\">${q.length}</span></div><ul>${q.map(o=>`<li class=\"row\"><span class=\"tx\"><span>${esc(o.x)}</span></span><button class=\"btn s\" data-a=\"volta\" data-id=\"${o.id}\" aria-label=\"Trazer de volta: ${esc(o.x)}\">Trazer</button></li>`).join('')}</ul></section>`).join('')}</div>`}const t=de('tarefa').filter(o=>o.ok||o.d||o.od<100||")
+r(".filter(o=>!o.passo||o.d||o.pz&&",".filter(o=>!o.passo||o.d||o.od<100||o.pz&&")
+r('aria-pressed="${U.feitas}">Mostrar feitas</button>','aria-pressed="${U.feitas}">Feitas</button><button data-a="arqs">Arquivadas</button>')
+r("v=l.filter(o=>U.feitas||!o.ok).sort(ordT)","v=l.filter(o=>U.feitas||!o.ok).sort((a,b)=>(a.ok?1:0)-(b.ok?1:0)||odN(a)-odN(b)||ordT(a,b))")
+# Tela cheia. Arquivada sai do jogo, mas continua no banco
+r("const de=t=>I.filter(o=>o.t===t&&!o.z)","const de=t=>I.filter(o=>o.t===t&&!o.z&&!o.arq)")
+r("f=l.filter(x=>x.ok).length;return{f,n:l.length,p:o.ok?100:o.alvo>0?pctM(o):l.length?Math.round(f/l.length*100):0}}","f=l.filter(x=>x.ok).length,n=l.length+(autoM(o)||o.ok?0:1);return{f,n,p:o.ok?100:o.alvo>0?pctM(o):n?Math.round(f/n*100):0}}")
 r("$('#hero .pe').append(INB);$('#oi')","$('#oi')")
 r("$('#hero .pe').append(INB);","anE.innerHTML='<h2>Anotar</h2>';anE.append(INB);")
 r("caixa:()=>{$('#q').value='';if(rota()!=='inicio')history.replaceState(null,'','#inicio');desenha();scrollTo(0,0);$('#cx').focus()},","caixa:()=>{anE.showModal();CX.focus()},")
