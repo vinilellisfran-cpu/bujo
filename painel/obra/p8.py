@@ -53,6 +53,7 @@ r("()=>{clearTimeout(tm);pronto=false;erro='A conexão caiu. Feche e abra de nov
 r("if($('#hum').open)montaH();confere()","if($('#hum').open)montaH();else if(nova1&&!ultH())abreH();marcaP();confere()")
 # Sem bullet journal: os compromissos, tarefas e metas vivem no jogo
 r("['diario','Bullet journal'],","")
+r('</title>','</title>\n<link rel="artifact-thumbnail" href="capa.jpg">\n<link rel="icon" type="image/png" href="icone.png">\n<link rel="apple-touch-icon" href="icone.png">')
 i=s.index("diario(){const h=");j=s.index("\nlistas(){return",i);s=s[:i].rstrip('\n')+s[j:]
 r("nota:['Nota','diario',","nota:['Nota','listas',")
 r("listas(){return `<div class=\"hd\"><h2>Listas</h2></div>${tabs('li',U.li,LI.map(x=>[x,x]))}${itens(U.li)}`}","listas(){return `<div class=\"hd\"><h2>Listas</h2>${U.li==='Notas'?mais('nota','Nova nota'):''}</div>${tabs('li',U.li,[...LI,'Notas'].map(x=>[x,x]))}${U.li==='Notas'?`<section class=\"card\">${lista(de('nota').sort((a,b)=>(b.d||'').localeCompare(a.d||'')||(b.c||0)-(a.c||0)),reg,'Vazio.')}</section>`:itens(U.li)}`}")
