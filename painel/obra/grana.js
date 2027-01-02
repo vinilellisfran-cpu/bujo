@@ -3,7 +3,7 @@ const INC='2027-01',utilD=d=>{const k=iso(d);return d.getDay()%6&&!feriados(d.ge
 // Dia de vencer: dia fixo que passa para o próximo dia útil, ou o enésimo dia útil do mês
 function venC(o,m){if(o.dm?.[m])return o.dm[m];const a=+m.slice(0,4),b=+m.slice(5)-1;if(o.du<0){let d=new Date(a,b+1,0);while(!utilD(d))d=plus(d,-1);return iso(d)}if(o.du>0){let d=new Date(a,b,1),n=0;for(;;d=plus(d,1))if(utilD(d)&&++n>=o.du)return iso(d)}
 if(!(o.dia>0))return '';let d=new Date(a,b,Math.min(+o.dia,new Date(a,b+1,0).getDate()));if(!o.cc&&o.s!=='Entrada')while(!utilD(d))d=plus(d,1);return iso(d)}
-const ultV=(o,m)=>Object.keys(o.vm||{}).filter(k=>k<=m&&o.vm[k]>0).sort().pop(),valC=(o,m)=>+(o.vm?.[m]||o.pg?.[m]>0&&o.pg[m]||o.vm?.[ultV(o,m)]||o.v)||0,certo=(o,m)=>!o.vr&&valC(o,m)>0||o.vm?.[m]>0||o.pg?.[m]>0,
+const ultV=(o,m)=>Object.keys(o.vm||{}).filter(k=>k<=m&&o.vm[k]>0).sort().pop(),valC=(o,m)=>+(o.vm?.[m]||o.pg?.[m]>0&&o.pg[m]||o.s==='Entrada'&&o.v||o.vm?.[ultV(o,m)]||o.v)||0,certo=(o,m)=>!o.vr&&valC(o,m)>0||o.vm?.[m]>0||o.pg?.[m]>0,
 pagC=(o,m)=>!!o.pg?.[m]||!!o.auto&&!o.cc&&!!venC(o,m)&&venC(o,m)<hoje(),
 contas=(s,m=mesH())=>m<INC?[]:de('conta').filter(o=>(s==='cc'?o.cc:!o.cc&&(o.s||'Saída')===s)).sort((a,b)=>(venC(a,m)||'9').localeCompare(venC(b,m)||'9')||(a.c||0)-(b.c||0)),
 somaC=(l,m)=>l.reduce((a,o)=>a+valC(o,m),0),til=(o,m)=>valC(o,m)?(certo(o,m)?'':'≈ ')+brl(valC(o,m)):'';
@@ -14,6 +14,7 @@ const abertas=()=>{const r=[];for(let m=INC;m<=mesH();m=passo(m,1))for(const o o
 const avC1=(z,n)=>({g:'f',k:'$',o:z.o,x:'Pagar: '+z.o.x,n,s:[faltaC(z.v),til(z.o,z.m)].filter(Boolean).join(' · '),a:'irC',v:z.m,c:'pagaC',im:'tl4'});
 const contaL=()=>{const h=hoje(),r=abertas().filter(z=>difD(h,z.v)<=3).map(z=>avC1(z,Math.max(1,1+difD(z.v,h))));
 contas('Entrada').concat(contas('Saída')).filter(o=>!valC(o,mesH())).forEach(o=>r.push({g:'f',k:'$',o,x:'Colocar o valor: '+o.x,n:1,s:'Dinheiro',a:'valorC',v:mesH(),im:'tl4'}));
+[passo(mesH(),-1),mesH()].forEach(m=>contas('Entrada',m).filter(o=>o.vr&&!pagC(o,m)&&venC(o,m)&&venC(o,m)<=h&&iso(new Date(o.c||0)).slice(0,7)<=m).forEach(o=>r.push({g:'f',k:'$',o,x:'Colocar quanto caiu: '+o.x,n:1+difD(venC(o,m),h),s:cap(nomeMes(m)),a:'pagaC',v:m,im:'tl4'})));
 contas('Saída').filter(o=>o.auto&&!pagC(o,mesH())).forEach(o=>{const v=venC(o,mesH()),k='sal'+o.id+mesH(),d=v?difD(h,v):9;if(d>=0&&d<=2&&!JG().vi?.[k])r.push({g:'f',k:'$',o,x:'Deixar saldo: '+o.x,n:1,s:['Débito automático dia '+ +v.slice(8),til(o,mesH())].filter(Boolean).join(' · '),a:'irC',v:k,c:'viE',im:'tl4'})});return r},
 contaS=()=>{const f=iso(plus(D(seg1(hoje())),6));return abertas().filter(z=>z.v<=f).map(z=>avC1(z,1))},contaM=()=>abertas().map(z=>avC1(z,1));
 const liC=(o,m)=>{const v=venC(o,m),p=pagC(o,m),at=!p&&!o.cc&&v&&v<hoje(),e=o.s==='Entrada',s=o.cc?'Cobra no cartão':p?(e?'Caiu':'Paga'):[v&&m===mesH()&&!e?(o.auto?'Débito automático':faltaC(v)):'',v&&m!==mesH()&&o.auto?'Débito automático':'',o.du&&(e||m!==mesH())?(o.du<0?'Último dia útil':o.du+'º dia útil'):'',!v?'Falta o dia':''].filter(Boolean).join(' · ');
