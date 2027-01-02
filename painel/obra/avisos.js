@@ -16,15 +16,15 @@ if(fechV())r.push({g:'f',k:'s',x:'Fechar a semana',n:1,s:'Marcar boa ou fraca',a
 const b=baus().length;if(b)r.push({g:'l',k:'b',x:'Abrir baú',n:b,s:pl1(b,'baú fechado','baús fechados'),a:'bau',im:'b'+TB[baus()[0]][2]});
 for(let i=0;i<=forma(nCq());i++)if(!JG().lo?.[i])r.push({g:'l',k:'c',x:`Ler o capítulo ${i+1}`,n:1,s:Arte.TRAJ[i][1],a:'cap',v:i,im:'tl1'});
 const nv=novasA();if(nv.length)r.push({g:'l',k:'n',x:'Ler o que entrou no jogo',n:nv.length,s:'Das suas conversas no Claude',a:'novL',im:'tl2'});
-r.push(...carL());evA().forEach(e=>r.push({g:'l',k:'e',x:e.x,n:1,s:e.d===h?'Hoje':'Amanhã',a:'',v:e.k,c:'viE',im:'tl0'}));return r}
+r.splice(r.findIndex(z=>z.k!=='m')<0?r.length:r.findIndex(z=>z.k!=='m'),0,...contaL());r.push(...carL());evA().forEach(e=>r.push({g:'l',k:'e',x:e.x,n:1,s:e.d===h?'Hoje':'Amanhã',a:'',v:e.k,c:'viE',im:'tl0'}));return r}
 // Carinho dos pets: soma 1 por dia sem, até 7
 const carN=i=>{if(!temP(i))return 0;const u=JG().ca?.[i],r=JG().res[i];return u>=hoje()?0:Math.min(7,Math.max(1,difD(u||iso(plus(D(r>AV0?r:AV0),-1)),hoje())))};
 const carL=()=>[0,1,2,3].filter(i=>carN(i)).map(i=>({g:'f',k:'p',x:'Fazer carinho: '+petN(i),n:carN(i),s:carN(i)>1?pl1(carN(i),'dia','dias')+' sem carinho':'Hoje',a:'carP',v:i,c:'carP',im:`pr${i}_${carN(i)>2?4:0}`}));
 // O que ainda falta na semana, no mês e no ano
 const semL=()=>{const h=hoje(),c=CA(),an=h<INI(),r=rotH().filter(o=>(o.q==='Toda semana'||o.q===SIM)&&!feitoH(o)).map(o=>{const n=an?0:Math.max(1,(o.q===SIM?1:vzR(o))-contH(o));return{k:'r',o,x:o.x,n,s:an?'Começa segunda':o.ct||o.q,a:'habV',c:n===1&&'hab'}});
 const m=c&&caF(c)<c.k?c.l.map(acha).filter(o=>o&&!o.ok&&!feitoP(o.id)).map(o=>({k:'m',o,x:ordem(o),n:1,s:'Caçada',a:'foca',c:o.t==='tarefa'&&partes(o).length<2&&'ok'})):[];
-return[...(fechV()?[{k:'s',x:'Fechar a semana',n:1,s:'Marcar boa ou fraca',a:'habI',v:'semana',im:'tl0'}]:[]),...m,...r]},vzR=o=>o.dias?.length||vzs(o),
-mesL=()=>{const m=mesEt(),an=hoje()<INI();return[...de('tarefa').filter(o=>!o.ok&&o.pz&&o.pz<=m).sort((a,b)=>odN(a)-odN(b)).map(o=>({k:'m',o,x:ordem(o),n:1,s:o.area,a:'foca',c:partes(o).length<2&&'ok'})),...rotH().filter(o=>(o.q==='Todo mês'||o.q==='Todo trimestre')&&!feitoH(o)).map(o=>({k:'r',o,x:o.x,n:an?0:1,s:an?'Começa segunda':o.ct||o.q,a:'habV',c:!an&&'hab'}))]},
+return[...(fechV()?[{k:'s',x:'Fechar a semana',n:1,s:'Marcar boa ou fraca',a:'habI',v:'semana',im:'tl0'}]:[]),...contaS(),...m,...r]},vzR=o=>o.dias?.length||vzs(o),
+mesL=()=>{const m=mesEt(),an=hoje()<INI();return[...contaM(),...de('tarefa').filter(o=>!o.ok&&o.pz&&o.pz<=m).sort((a,b)=>odN(a)-odN(b)).map(o=>({k:'m',o,x:ordem(o),n:1,s:o.area,a:'foca',c:partes(o).length<2&&'ok'})),...rotH().filter(o=>(o.q==='Todo mês'||o.q==='Todo trimestre')&&!feitoH(o)).map(o=>({k:'r',o,x:o.x,n:an?0:1,s:an?'Começa segunda':o.ct||o.q,a:'habV',c:!an&&'hab'}))]},
 anoL=()=>AR.map(a=>({a:a.n,l:metas27().filter(o=>o.area===a.n&&!o.ok)})).filter(z=>z.l.length).sort((x,y)=>y.l.length-x.l.length).map(z=>({k:'a',x:z.a,n:z.l.length,s:z.l[0].x,a:'irA',v:z.a,ar:z.a})),
 petL=()=>[...carL(),...[0,1,2,3].filter(i=>!temP(i)).map(i=>({k:'q',x:'Pet preso',n:0,s:'Liberta com: '+Arte.PETS[i][4].toLowerCase(),a:'habI',v:'pet',im:'pc'+i}))];
 const AVT=[['hoje','Hoje',avL],['semana','Semana',semL],['mes','Mês',mesL],['ano','Ano',anoL],['pets','Pets',petL]];

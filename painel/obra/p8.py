@@ -10,7 +10,7 @@ i=s.index('const Arte=(()=>{');j=s.index('\n})();\n',i)+7;a=s[i:j]
 arte=open('pontos.js').read()+open('recorte.js').read()+open('motor.js').read()+open('ceu.js').read()+open('arte5.js').read()
 s=s[:i]+arte+s[j:]
 entre('// RPG: XP',"const PAR=",'')
-entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('metas.js').read()+open('sims.js').read()+open('app.js').read()+'\n'+open('volta.js').read()+'\n'+open('habito.js').read()+'\n'+open('avisos.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
+entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('metas.js').read()+open('sims.js').read()+open('app.js').read()+'\n'+open('volta.js').read()+'\n'+open('habito.js').read()+'\n'+open('avisos.js').read()+'\n'+open('grana.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
 entre("inicio(){const{p,R,ts}=estado()","diario(){const h=",open('telas.js').read())
 entre("ok:(b,o)=>{ganho=!o.ok","hab:(b,o)",open('acoes.js').read())
 v=entre("terra:b=>",";\nfunction conta" if False else "\n",'')
@@ -117,6 +117,20 @@ r('<meta name="viewport" content="width=device-width,initial-scale=1">','<meta n
 i=s.index('<div class="wk"><i></i>');j=s.index("</div></section>`},",i)
 s=s[:i]+"""<ul class="agd">${(l=>l.length?l.map(o=>o.t==='tarefa'?tarefa(o,1):`<li class="row"><span class="tg hrA" style="--c:${cx(o)}">${o.h?esc(o.h)+(o.h2?'<br>'+esc(o.h2):''):'Dia todo'}</span><button class="tx" ${o.id?`data-a="ed" data-id="${o.id}"`:'disabled'}><span>${esc(o.x)}</span></button></li>`).join(''):'<li class="empty">Nada neste dia.</li>')([...doDia(sel),...de('bloco').filter(b=>(b.dias||[]).includes(D(sel).getDay()))].sort((a,b)=>(a.h||'').localeCompare(b.h||'')))}</ul>"""+s[j+6:]
 i=s.index("const col=d=>{const w=D(d).getDay()");j=s.index("const f=D(ds[6]);",i);s=s[:i]+s[j:]
+# Dinheiro com contas fixas e Compras
+i=s.index("\ndinheiro(){")+1;j=s.index("\ncultura(){",i);s=s[:i]+"dinheiro(){return granaV()},"+s[j:]
+i=s.index("\ndesejos(){")+1;j=s.index("\npaineis(){",i);s=s[:i]+"desejos(){return comprasV()},"+s[j:]
+r("['desejos','Desejos']","['desejos','Compras']")
+r("lanc:['Lançamento','dinheiro',","conta:['Conta','dinheiro',[['x','Nome'],['v','Valor (R$)','money'],['dia','Dia de pagar','number'],['s','Tipo','sel',['Saída','Entrada']],['vr','O valor muda todo mês','check'],['auto','Débito automático','check'],['cc','Cobra no cartão','check']]],\nmerc:['Item do mercado','desejos',[['x','Item'],['qt','Quanto'],['v','Preço (R$)','money'],['wk','Quando','sel',[['t','Toda semana'],['l','Semana da lentilha'],['g','Semana da galinhada'],['r','Quando acabar']]]]],\nlanc:['Gasto','dinheiro',")
+r("['rep','Repete todo mês','check']]]","['cc','No cartão de crédito','check'],['rep','Repete todo mês','check']]]")
+r("['x','O que comprar'],","['x','O que comprar'],['pc','Lista','sel',[['p','Preciso'],['q','Quero']]],")
+r("lanc:()=>({d:hoje(),cat:'Outros'})","lanc:()=>({d:hoje(),cat:'Outros',s:'Saída'}),conta:()=>({area:'Dinheiro',s:'Saída'}),merc:()=>({wk:'t'})")
+r("if(E.id)muda(E.id,o);","if(E.t==='conta'){if(o.dia)o.du=0;if(o.vr&&o.v>0)o.vm={[U.mes]:o.v}}if(E.id)muda(E.id,o);")
+r("[[/^comprar? /,'Compras'],","[")
+r("area:area(y)||'Dinheiro',st:'Juntando dinheiro'","area:area(y)||'Dinheiro',pc:/^(eu )?preciso/.test(n)||/^comprar? /.test(n)?'p':'q',st:/juntar/.test(n)?'Juntando dinheiro':'Quero'")
+r("{const re=/^((eu )?(quero|","if(m=n.match(/^conta (?:fixa )?(?:de |da |do )?(.+?)(?: (?:de )?(?:r\\$ ?)?(\\d[\\d.,]*)(?: reais)?)?(?: (?:todo )?dia (\\d{1,2}))$/))return{t:'conta',x:cap(x.slice(n.indexOf(m[1]),n.indexOf(m[1])+m[1].length)),area:'Dinheiro',s:'Saída',dia:+m[3],...(m[2]?{v:num(m[2])}:{})};\n{const re=/^((eu )?(quero|")
+r("quero (?=(um|uma|uns|umas) )) ?","quero (?=(um|uma|uns|umas) )|comprar?(?= )) ?")
+r("s:e?'Entrada':'Saída',cat:ct,","s:e?'Entrada':'Saída',cat:ct,cc:!e&&/\\bcartao\\b|\\bcredito\\b/.test(n),")
 i=s.rindex('<script>\n')+9;q=s[i:]
 for x,y in [('Tarefas','Missões'),('Tarefa','Missão'),('Nova tarefa','Nova missão'),('Tarefas do dia','Missões do dia')]:q=re.sub(r'(?<![\w.$])'+x+r'(?![\w:(=.$])',y,q)
 s=s[:i]+q
