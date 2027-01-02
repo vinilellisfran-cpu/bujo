@@ -31,7 +31,7 @@ function hqH(){const{l,i,c}=hqS,z=l[i],u=i===l.length-1;return `<div class="hqp"
 const hqTom=()=>{const e=hqS.l[hqS.i].q[4]||'n';som(SOMQ[e],.05,e==='r'||e==='t'?'sawtooth':'sine');vibra(e==='r'?[60,30,90]:e==='t'?[40,30,40]:18);if(e==='l')setTimeout(()=>Arte.solta(innerWidth/2,innerHeight*.42,26,170),260)};
 const toca=(l,c)=>cena({k:'hq',h:'',f(){hqS={l,i:0,c};$('#fx').innerHTML=hqH();hqTom()}});
 // Cada Fiz de missão abre um quadro, até 4 por noite, e escreve a página do diário
-const QN=4,jlL=()=>Object.entries(JG().jl||{}).map(([i,z])=>({i:+i,...z})).sort((a,b)=>a.i-b.i),noiteQ=()=>jlL().filter(z=>z.d===hoje()&&z.q&&z.k!=null).length,
+const QN=2,jlL=()=>Object.entries(JG().jl||{}).map(([i,z])=>({i:+i,...z})).sort((a,b)=>a.i-b.i),noiteQ=()=>jlL().filter(z=>z.d===hoje()&&z.q&&z.k!=null).length,
 fotoJ=z=>de('prova').find(p=>p.j===z.i)||de('prova').find(p=>p.j==null&&z.q&&p.q===z.q&&p.d===z.d&&(p.n??-1)===(z.n??-1)),
 fotoK=k=>{const z=jlL().find(z=>z.k===k&&z.q);return z&&fotoJ(z)};
 const horaJ=()=>{const n=new Date();return p2(n.getHours())+':'+p2(n.getMinutes())};

@@ -37,7 +37,7 @@ r('<span class="xp">+${xpDe(o)}</span></li>`,filhas=','${feitoH(o)&&!temPa(o)?ca
 r("<a href=\"#${k}\">${ic(k)}${n}</a>`).join('')}</nav>`","<a href=\"#${k}\">${{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]===undefined?`<i class=\"tl\">${ic(k)}</i>`:`<img class=\"tl\" alt=\"\" src=\"${ARTE['tl'+{agenda:0,diario:1,listas:2,terapia:3,dinheiro:4,cultura:5,lugares:6,desejos:7}[k]]}\">`}${n}</a>`).join('')}</nav>`")
 r("const z=placar();nv.innerHTML=`Nível ${z.n}<i><b style=\"width:${(z.x-z.de)/(z.ate-z.de)*100}%\"></b></i>`","nv.innerHTML=`Nível ${nivA(nCq())}<i><b style=\"width:${nCq()/totCq()*100}%\"></b></i>`")
 r("fxok:()=>$('#fx').close(),modo:b=>acha('rpg')&&muda('rpg',{modo:b.dataset.v}),","")
-r("const volta=d=>{if(!d)return;","const volta=d=>{if(!d||!d.U||d.h){if(!jaP()){abreI();return}if(!d||!d.U)return}")
+r("const volta=d=>{if(!d)return;","const volta=d=>{if(!d||!d.U||d.h){if(!jaP()||!viuI()){abreI();return}if(!d||!d.U)return}")
 r("confere();if(document.activeElement","if($('#hum').open)montaH();confere();if(document.activeElement")
 r("erro='Dados indisponíveis. Abra pelo app do Claude.';desenha();","erro='Dados indisponíveis. Abra pelo app do Claude.';fechaH();desenha();")
 r("erro='Sem resposta. Confira a internet.';desenha()","erro='Sem resposta. Confira a internet.';fechaH();desenha()")
