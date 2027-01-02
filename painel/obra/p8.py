@@ -10,7 +10,7 @@ i=s.index('const Arte=(()=>{');j=s.index('\n})();\n',i)+7;a=s[i:j]
 arte=open('pontos.js').read()+open('recorte.js').read()+open('motor.js').read()+open('ceu.js').read()+open('arte5.js').read()
 s=s[:i]+arte+s[j:]
 entre('// RPG: XP',"const PAR=",'')
-entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('metas.js').read()+open('sims.js').read()+open('app.js').read()+'\n'+open('volta.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
+entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('metas.js').read()+open('sims.js').read()+open('app.js').read()+'\n'+open('volta.js').read()+'\n'+open('habito.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
 entre("inicio(){const{p,R,ts}=estado()","diario(){const h=",open('telas.js').read())
 entre("ok:(b,o)=>{ganho=!o.ok","hab:(b,o)",open('acoes.js').read())
 v=entre("terra:b=>",";\nfunction conta" if False else "\n",'')
@@ -64,7 +64,7 @@ r("// Metas com passos, usadas em Metas, Bullet journal e RPG","// Metas com pas
 r("const feitoH=h=>h.q==='Toda semana'?Object.keys(h.m||{}).some(d=>h.m[d]&&d>=seg1(hoje())&&d<=hoje()):!!h.m?.[hoje()];","const feitoH=h=>diario(h)?!!h.m?.[hoje()]:contH(h)>=vzs(h);")
 r("if(!b.dataset.v&&o.q==='Toda semana'&&feitoH(o)){","if(!b.dataset.v&&!diario(o)&&vzs(o)<2&&feitoH(o)){")
 r("ganho=!on;muda(o.id,{m:{[d]:!on}})}","ganho=!on;ulA=o.id;if(!on&&d===hoje())come(b,o);muda(o.id,{m:{[d]:!on}})}")
-r("['q','Frequência','sel',['Todo dia','Toda semana']]","['q','Frequência','sel',()=>FRQ],['vz','Quantas vezes','number']")
+r("['q','Frequência','sel',['Todo dia','Toda semana']]","['q','Frequência','sel',()=>FRQ],['vz','Quantas vezes','number'],['ct','Conta se']")
 r("filter(o=>o.meta===id).sort((a,b)=>(a.e||999)","filter(o=>o.meta===id&&!foraP(id,o.id)).sort((a,b)=>(a.e||999)")
 r("const prog=o=>{const l=","const prog=o=>{const cs=consM(o.id);if(cs){const p=Math.min(12,niv(cs).p);return{f:o.ok?12:p,n:12,p:o.ok?100:Math.round(p/12*100)}}const l=")
 r("const t=de('tarefa').filter(o=>!o.passo||","const t=de('tarefa').filter(o=>o.ok||o.d||!acha(o.meta)||noFoco(acha(o.meta))&&passosF(acha(o.meta)).includes(o)).filter(o=>!o.passo||")
