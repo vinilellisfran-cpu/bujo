@@ -11,17 +11,22 @@ const IRH={set h(v){vai(v)}};
 function passoV(){const sa=$('#sair');if(sa.open)return sa.close();const mn=$('#men');if(mn?.matches(':popover-open'))return mn.hidePopover();
 const d=[...document.querySelectorAll('dialog[open]')].pop();if(d){if(d.id==='hum'&&hAuto&&!ultH())return sairV();if(d.dispatchEvent(new Event('cancel',{cancelable:true})))d.close();return}
 if(!PS.length&&kA==='inicio|')return sairV();const[h,ar]=(PS.pop()||'inicio|').split('|');vd=1;if(h==='areas')U.ar=ar;if(h===location.hash.slice(1)){pgA=0;desenha()}else vai(h);vd=0;som([[330,0,.05]],.03);vibra(8)}
+// Segundo caminho: o aparelho avisa o pedido de fechar sem mexer no histórico
+let cwV=null,tD=0;for(const k of['cancel','close','toggle'])document.addEventListener(k,e=>{if(e.target!==cwV)tD=Date.now()},true);
+function vigia(){if(cwV||saiu||!window.CloseWatcher||!matchMedia('(pointer:coarse)').matches)return;try{cwV=new CloseWatcher();cwV.onclose=()=>{cwV=null;if(saiu)return;if(Date.now()-tD>80){tV=Date.now();regV('aviso');passoV()}setTimeout(vigia,120)}}catch{cwV=null}}
+// Guarda por qual caminho o voltar chegou, para saber o que o aparelho entrega
+let rgV={};function regV(k){rgV[k]=(rgV[k]||0)+1;if(!pronto||rgV[k]>1)return;const d={t:'diag',d:hoje(),[k]:true,cheia:!!document.fullscreenEnabled,aviso0:!!window.CloseWatcher,toque:matchMedia('(pointer:coarse)').matches,c:Date.now()};grava('diag',()=>acha('diag')?ref('diag').update(d):ref('diag').set(d))}
 // Deixa sempre uma volta guardada, para o aparelho não fechar o jogo direto
 function arma(){if(saiu)return;const q=PS.length+1+(document.querySelector('dialog[open]')||$('#men')?.matches(':popover-open')?1:0);try{while(nD<q)history.pushState({d:++nD},'',location.href)}catch{}}
 function sairV(){const s=$('#sair');s.innerHTML=`${Arte.rosto(0,'sro')}<h2 id="sah">Quer sair do jogo?</h2><div class="ft"><button class="btn" data-a="ficaV">Ficar</button><button class="btn s" data-a="saiV">Sair</button></div>`;if(!s.open)s.showModal()}
-function saiV(){$('#sair').close();saiu=1;try{document.exitFullscreen?.()?.catch(()=>{})}catch{}const n=nD;try{history.go(-n-1)}catch{}
-setTimeout(()=>{if(document.visibilityState!=='visible')return;if(nD>0)history.go(-nD);toast('Aperte voltar de novo para fechar');setTimeout(()=>{saiu=0},6000)},600)}
+function saiV(){$('#sair').close();saiu=1;try{cwV?.destroy()}catch{}cwV=null;try{document.exitFullscreen?.()?.catch(()=>{})}catch{}const n=nD;try{history.go(-n-1)}catch{}
+setTimeout(()=>{if(document.visibilityState!=='visible')return;if(nD>0)history.go(-nD);toast('Aperte voltar de novo para fechar');setTimeout(()=>{saiu=0;vigia()},6000)},600)}
 addEventListener('popstate',e=>{const s=e.state,h=(kA||'inicio|').split('|')[0];if(s?.d==null){nD++;try{history.replaceState({d:nD},'')}catch{}return}
-const volta=s.d<nD;nD=s.d;if(hA!==null)poeH(h);hA=location.hash;if(!volta||saiu)return;tV=Date.now();passoV();arma()});
+const volta=s.d<nD;nD=s.d;if(hA!==null)poeH(h);hA=location.hash;if(!volta||saiu)return;tV=Date.now();regV('historico');passoV();arma()});
 addEventListener('hashchange',()=>{if(location.hash!==hA)rend()});
-document.addEventListener('click',e=>{if(e.target.closest('input[type=file],.camb'))tArq=Date.now();const a=e.target.closest('a[href^="#"]');if(a&&!e.defaultPrevented){e.preventDefault();$('#men')?.matches(':popover-open')&&$('#men').hidePopover();vai(a.getAttribute('href'))}setTimeout(arma,60);setTimeout(arma,800)});
+document.addEventListener('click',e=>{if(e.target.closest('input[type=file],.camb'))tArq=Date.now();const a=e.target.closest('a[href^="#"]');if(a&&!e.defaultPrevented){e.preventDefault();$('#men')?.matches(':popover-open')&&$('#men').hidePopover();vai(a.getAttribute('href'))}setTimeout(arma,60);setTimeout(arma,800);setTimeout(vigia,0);setTimeout(regV,1500,'abriu')});vigia();
 // Em tela cheia o primeiro voltar só tira a tela cheia: conta como voltar
-document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement||saiu)return;setTimeout(()=>{if(document.visibilityState==='visible'&&Date.now()-tV>700&&Date.now()-tArq>8000){passoV();arma()}},350)});
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement||saiu)return;setTimeout(()=>{if(document.visibilityState==='visible'&&Date.now()-tV>700&&Date.now()-tArq>8000){regV('cheiaSaiu');passoV();arma()}},350)});
 // Missões do dia: uma por página, as medalhas em cima trocam
 const pgM=id=>[...$('#m').children].findIndex(p=>p.querySelector(`[data-m="${CSS.escape(id)}"]`));
 function marcaM(){if(rota()!=='hoje')return;const s=$('#m').children[pgA]?.querySelector('[data-m]'),id=s?.dataset.m;cabE.querySelectorAll('.mtb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
