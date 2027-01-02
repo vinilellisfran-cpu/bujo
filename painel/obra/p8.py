@@ -10,7 +10,7 @@ i=s.index('const Arte=(()=>{');j=s.index('\n})();\n',i)+7;a=s[i:j]
 arte=open('pontos.js').read()+open('recorte.js').read()+open('motor.js').read()+open('ceu.js').read()+open('arte5.js').read()
 s=s[:i]+arte+s[j:]
 entre('// RPG: XP',"const PAR=",'')
-entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('metas.js').read()+open('sims.js').read()+open('app.js').read()+'\n'+open('volta.js').read()+'\n'+open('habito.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
+entre("const LH=","const simb=",open('vida.js').read()+open('cacada.js').read()+open('prova.js').read()+open('jogo.js').read()+open('metas.js').read()+open('sims.js').read()+open('app.js').read()+'\n'+open('volta.js').read()+'\n'+open('habito.js').read()+'\n'+open('avisos.js').read()+'\n'+open('lore.js').read()+open('hq.js').read()+open('humor.js').read()+open('intro.js').read()+'\n')
 entre("inicio(){const{p,R,ts}=estado()","diario(){const h=",open('telas.js').read())
 entre("ok:(b,o)=>{ganho=!o.ok","hab:(b,o)",open('acoes.js').read())
 v=entre("terra:b=>",";\nfunction conta" if False else "\n",'')
@@ -53,6 +53,7 @@ r("()=>{clearTimeout(tm);pronto=false;erro='A conexão caiu. Feche e abra de nov
 r("if($('#hum').open)montaH();confere()","if($('#hum').open)montaH();else if(nova1&&!ultH())abreH();marcaP();confere()")
 # Sem bullet journal: os compromissos, tarefas e metas vivem no jogo
 r("['diario','Bullet journal'],","")
+r("${ic(k)}${x}</a>`);bt.splice(2,0","${ic(k)}${x}${pronto?bdg(k==='agenda'?avT('e'):k==='inicio'&&r!=='inicio'?avN():0):''}</a>`);bt.splice(2,0")
 r('</title>','</title>\n<link rel="artifact-thumbnail" href="capa.jpg">\n<link rel="icon" type="image/png" href="icone.png">\n<link rel="apple-touch-icon" href="icone.png">')
 i=s.index("diario(){const h=");j=s.index("\nlistas(){return",i);s=s[:i].rstrip('\n')+s[j:]
 r("nota:['Nota','diario',","nota:['Nota','listas',")
@@ -81,7 +82,7 @@ i=s.index("mais(){return `<h2>Mais</h2>");j=s.index("</nav>`}",i)+7;s=s[:i]+"mai
 r("dica();toast(destino(o),","dica();const oi=o.id;setTimeout(()=>IA&&novoV(acha(oi))&&planeja(acha(oi),0,v),500);toast(o.t==='desejo'?'Entrou no cofre':o.t==='habito'?diario(o)?'Entrou na fila de hábitos':'Entrou nos hábitos':'Entrou na jornada',")
 r("['heroi','Herói'],","['heroi','Herói'],['provas','Diário'],")
 r("areas(){return vidaV()","provas(){return provasV()},areas(){return vidaV()")
-r("const IC={rota:","const IC={foto:'M4 8h4l2-3h4l2 3h4v12H4zM12 10a4 4 0 100 8 4 4 0 000-8z',provas:'M5 3h14v18H5zM9 3v18M12 8h4M12 12h4',rota:")
+r("const IC={rota:","const IC={sino:'M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4',foto:'M4 8h4l2-3h4l2 3h4v12H4zM12 10a4 4 0 100 8 4 4 0 000-8z',provas:'M5 3h14v18H5zM9 3v18M12 8h4M12 12h4',rota:")
 r("pend=false;desenha()}},150));","pend=false;desenha()}},700));")
 r('<header id="hero"><div id="mapaV"></div><div class="pe">','<header id="hero"><div class="pe">')
 r("$('#hero').hidden=r!=='inicio'||!!q;","$('#hero').hidden=true;if(pronto&&(r!=='inicio'||q)){tomT(tri(mesEt()));mistT(tri(mesEt()))}const fxO=document.activeElement===CX;$('#hero .pe').append(INB);")
