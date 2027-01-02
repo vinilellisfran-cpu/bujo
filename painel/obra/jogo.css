@@ -406,3 +406,5 @@ button.nx{background:none;border:0;padding:0;font:inherit;color:inherit;text-ali
 .cta>.ck0{width:44px;flex:none}.avt.cpt{grid-template-columns:repeat(4,1fr)}.prt{margin:4px 0 8px}
 .cta>.tx{flex:1 1 0;min-width:0}.cta>.ck0{width:0}.cta>.vlr{margin-left:auto}.cta .tx span{line-height:1.3}.msC .ic{min-height:44px}
 .saj{margin:10px 0 0;padding-top:12px;border-top:1px solid var(--bd)}.saj.neg b{color:var(--badt)}
+.vli .pb{display:block;margin-top:6px;max-width:150px}.vli .pb i{display:block}.vlr.neg{color:var(--badt)}
+.dlp{display:flex;align-items:center;gap:10px;margin-top:10px}.dlp>i{width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--bd);flex:none}.dlp>i.on{background:var(--pri);box-shadow:none}.dlp>i.ps{background:#d42a48;box-shadow:none}.dlp .btn{margin-left:auto}.del .neg{color:var(--badt)}.pgq{display:grid;gap:10px;width:100%}
